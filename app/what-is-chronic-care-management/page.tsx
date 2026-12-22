@@ -1,0 +1,91 @@
+import Link from "next/link";
+import { CtaBand, Faq, PageIntro, Toc } from "@/components/Blocks";
+import { JsonLd, breadcrumbs, faqPage, pageMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
+
+const title = "What Is Chronic Care Management? CCM Guide";
+const description =
+  "A plain guide to Medicare chronic care management: what CCM is, who is eligible, what practices must provide, and how to start a CCM program.";
+
+export const metadata = pageMetadata({
+  title,
+  description,
+  path: "/what-is-chronic-care-management",
+  keywords: ["what is chronic care management", "CCM requirements", "CCM eligibility", "Medicare CCM program", "how to start a CCM program", "comprehensive care plan"],
+});
+
+const crumbs = [{ name: "Home", path: "/" }, { name: "What is chronic care management?", path: "/what-is-chronic-care-management" }];
+
+const faqs = [
+  { q: "Who is eligible for chronic care management?", a: "Medicare patients with two or more chronic conditions expected to last at least 12 months, or until death, that put them at significant risk of death, acute exacerbation or decompensation, or functional decline." },
+  { q: "Does CCM have to be done in person?", a: "No. Most CCM work is non-face-to-face: phone calls, medication reviews, care plan updates and coordination with other providers and community services." },
+  { q: "Who can provide CCM services?", a: "Clinical staff such as nurses and medical assistants can provide CCM under the general supervision of the billing practitioner. Physicians and other qualified practitioners such as nurse practitioners and physician assistants can bill for it." },
+  { q: "Is an initiating visit required?", a: "For a new patient, or one not seen in the past year, CCM starts with a face-to-face visit such as an evaluation and management visit, Annual Wellness Visit or Initial Preventive Physical Exam." },
+];
+
+const article = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  dateModified: site.updated,
+  author: { "@type": "Organization", name: site.name, url: site.url },
+  publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: `${site.url}/brand/icon-512.png` } },
+  mainEntityOfPage: `${site.url}/what-is-chronic-care-management`,
+};
+
+export default function GuidePage() {
+  return (
+    <>
+      <JsonLd data={breadcrumbs(crumbs)} />
+      <JsonLd data={article} />
+      <JsonLd data={faqPage(faqs)} />
+      <PageIntro crumbs={crumbs} title="What is chronic care management?">
+        <p>Chronic care management (CCM) is a Medicare-covered service where a practice&apos;s care team supports patients with multiple chronic conditions between office visits, and is paid monthly for that time.</p>
+      </PageIntro>
+
+      <article className="py-16">
+        <div className="wrap grid gap-12 lg:grid-cols-[1fr_300px] lg:gap-16">
+          <div className="prose-ccm max-w-3xl">
+          <p>Most of the work that keeps a chronically ill patient stable happens between appointments: checking that medications are being taken, following up after a hospital stay, adjusting the plan when symptoms change. Since 2015, Medicare has paid practices for that work through the chronic care management codes.</p>
+
+          <h2 id="eligible">Which patients qualify for CCM</h2>
+          <p>A patient is eligible when they have <strong>two or more chronic conditions</strong> that are expected to last at least 12 months, or until death, and that put them at significant risk of death, acute exacerbation or decompensation, or functional decline. Common pairs include diabetes and hypertension, heart failure and COPD, or chronic kidney disease and arthritis.</p>
+
+          <h2 id="provide">What a practice must provide</h2>
+          <ul>
+            <li><strong>Consent.</strong> Verbal or written, documented in the record, after telling the patient about cost-sharing and their right to stop.</li>
+            <li><strong>An initiating visit</strong> for new patients or those not seen in the last year.</li>
+            <li><strong>A comprehensive care plan</strong> covering problems, goals, symptoms to manage, interventions and medications, with a copy given to the patient.</li>
+            <li><strong>Access to the care team at any hour</strong> for urgent needs, with a designated team member for continuity.</li>
+            <li><strong>Care transitions</strong>: follow-up after hospital, emergency and facility discharges.</li>
+            <li><strong>Coordination</strong> with specialists, home health, pharmacies and community services.</li>
+            <li><strong>A certified electronic health record</strong> for key patient information.</li>
+          </ul>
+
+          <h2 id="billing">How CCM is billed</h2>
+          <p>CCM is billed once per patient per calendar month based on time. The base code, CPT 99490, needs at least 20 minutes of clinical staff time. Add-on and alternative codes cover more time, time spent by the practitioner personally, and complex patients. Our <Link href="/ccm-billing">CCM billing guide</Link> covers each code and the rules between them.</p>
+
+          <h2 id="why">Why practices run CCM programs</h2>
+          <p>CCM gives patients a direct line to their care team and catches problems before they become emergency visits. For the practice it adds steady monthly revenue for work that is often already being done but not billed.</p>
+
+          <h2 id="start">How to start a CCM program</h2>
+          <ul>
+            <li>Find eligible patients with two or more chronic conditions in your panel.</li>
+            <li>Decide who on your staff will coordinate care and who supervises.</li>
+            <li>Set up consent, care plan templates and a way to log time per patient.</li>
+            <li>Agree on a month-end routine to review minutes and send claims.</li>
+          </ul>
+          <p>Perfect CCM gives you each of those pieces in one place. <Link href="/features">See how it works</Link>.</p>
+          </div>
+          <aside className="hidden lg:block">
+            <Toc items={[{ id: "eligible", label: "Which patients qualify for CCM" }, { id: "provide", label: "What a practice must provide" }, { id: "billing", label: "How CCM is billed" }, { id: "why", label: "Why practices run CCM programs" }, { id: "start", label: "How to start a CCM program" }, { id: "faq", label: "Common questions" }]} />
+          </aside>
+        </div>
+      </article>
+
+      <Faq items={faqs} title="Common questions about CCM" />
+      <CtaBand title="Ready to start or grow a CCM program?" text="We'll show you enrollment, care plans and month-end billing in Perfect CCM." />
+    </>
+  );
+}
