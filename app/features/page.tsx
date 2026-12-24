@@ -3,9 +3,9 @@ import { CtaBand, FeatureList, PageIntro, Shot } from "@/components/Blocks";
 import { JsonLd, breadcrumbs, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Features: CCM Time Tracking, Care Plans, Claims",
+  title: "CCM Software Features: Time Tracking, Care Plans, Claims",
   description:
-    "Care coordination, CCM time tracking, care plans, billing review, CMS-1500 and 837P claims, reports, video calls with AI summaries, and eClinicalWorks, athenahealth, Twilio, RingCentral and Google Calendar connections.",
+    "Every Perfect CCM feature: call lists, consent, care plans, CCM time tracking, billing review for CCM, APCM and TCM, CMS-1500 and 837P claims, audit packs and reports.",
   path: "/features",
   keywords: ["CCM time tracking software", "care plan software", "CCM billing review", "CMS-1500 software", "837P file", "secondary insurance claims"],
 });
@@ -49,6 +49,9 @@ const groups = [
       { icon: "plan", title: "ICD-10 diagnosis coding", text: "Search ICD-10-CM codes by name or code and keep them in the order they should appear on the claim." },
       { icon: "dollar", title: "Payments and adjustments", text: "Post what the payer paid on each line with CARC adjustment codes, from the EOB or the remittance advice." },
       { icon: "users", title: "Secondary insurance", text: "When Medicare has paid, bill the patient's secondary insurance in one step with the primary payment already on the claim." },
+      { icon: "report", title: "APCM and transitional care", text: "Bill a patient's month as CCM by time or as advanced primary care management (G0556 to G0558), and review transitional care months alongside them." },
+      { icon: "audit", title: "Audit pack", text: "Download one PDF for a billed patient-month with the consent, care plan, time, calls, notes, codes, claim and audit trail behind it." },
+      { icon: "dollar", title: "Revenue finder", text: "Upload a patient list to see how many patients qualify for care management and what it is worth. The file is read in the browser and never uploaded." },
       { icon: "audit", title: "Corrections and voids", text: "Send a corrected or voided claim with the payer's claim number, keeping the original and its history." },
     ],
   },

@@ -66,7 +66,7 @@ export function Shot({ screen, priority = false, className = "", sizes = "(min-w
   return (
     <figure className={`shot ${className}`}>
       <div className="shot-bar" aria-hidden="true"><i /><i /><i /></div>
-      <Image src={item.src} width={item.w} height={item.h} alt={item.alt} priority={priority} sizes={sizes} className="block h-auto w-full" />
+      <Image src={item.src} width={item.w} height={item.h} alt={item.alt} preload={priority} sizes={sizes} className="block h-auto w-full" />
     </figure>
   );
 }

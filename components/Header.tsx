@@ -9,7 +9,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-line bg-white/85 backdrop-blur-xl backdrop-saturate-150">
       <div className="wrap flex h-[68px] items-center gap-6">
         <Link href="/" className="shrink-0" aria-label={`${site.name} home`}>
-          <Image src="/brand/logo.svg" alt={site.name} width={150} height={35} priority unoptimized />
+          <Image src="/brand/logo.svg" alt={site.name} width={150} height={35} preload unoptimized />
         </Link>
         <NavLinks items={nav.map((item) => ({ href: item.href, label: item.label }))} />
         <div className="ml-auto hidden items-center gap-5 xl:flex">

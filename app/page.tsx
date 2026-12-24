@@ -8,7 +8,7 @@ export const metadata = {
   ...pageMetadata({
     title: "Perfect CCM | Chronic Care Management Software",
     description:
-      "Chronic care management software for practices: call lists, CCM time tracking, care plans and billing review, with eClinicalWorks, athenahealth, Twilio, RingCentral and Google Calendar integrations, video calls and AI call summaries. Bills CPT 99490, 99439, 99491, 99437, 99487 and 99489.",
+      "Chronic care management software for medical practices: enrollment, care plans, CCM time tracking, billing review and Medicare claims, with EHR, phone and AI help built in.",
     path: "/",
   }),
   title: { absolute: "Perfect CCM | Chronic Care Management Software" },
@@ -94,7 +94,6 @@ export default function Home() {
             Medicare chronic care management, start to finish
           </p>
           <h1 className="mx-auto mt-7 max-w-[15ch] text-[40px] font-semibold leading-[1.06] tracking-[-0.035em] text-ink [text-wrap:balance] sm:max-w-none sm:text-[62px] lg:text-[70px]">
-            <span className="sr-only">Chronic care management software: </span>
             {headline[0].split(" ").map((word, index) => (
               <span key={`a${index}`} className="word" style={{ animationDelay: `${index * 0.07}s` }}>{word}&nbsp;</span>
             ))}
@@ -114,7 +113,7 @@ export default function Home() {
       </section>
       <div className="wrap relative -mt-[190px] sm:-mt-[290px] lg:-mt-[350px]">
         <div className="anim-stage mx-auto max-w-[1120px] rounded-[20px] border border-leaf-line bg-white p-1.5 shadow-[0_1px_3px_rgba(16,24,40,.06),0_40px_80px_-32px_rgba(16,24,40,.28)] sm:p-2">
-          <Image src={screens.dashboard.src} width={screens.dashboard.w} height={screens.dashboard.h} alt={screens.dashboard.alt} priority sizes="(min-width: 1160px) 1120px, 100vw" className="block h-auto w-full rounded-[14px]" />
+          <Image src={screens.dashboard.src} width={screens.dashboard.w} height={screens.dashboard.h} alt={screens.dashboard.alt} preload fetchPriority="high" sizes="(min-width: 1160px) 1120px, 100vw" className="block h-auto w-full rounded-[14px]" />
         </div>
       </div>
 
@@ -124,7 +123,7 @@ export default function Home() {
         <div className="relative mt-7 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
           <ul className="marquee gap-14 pr-14">
             {[...worksWith, ...worksWith].map((name, index) => (
-              <li key={`${name}-${index}`} aria-hidden={index >= worksWith.length ? true : undefined} className="whitespace-nowrap text-[22px] font-semibold tracking-tight text-faint">{name}</li>
+              <li key={`${name}-${index}`} aria-hidden={index >= worksWith.length ? true : undefined} className="whitespace-nowrap text-[22px] font-semibold tracking-tight text-muted">{name}</li>
             ))}
           </ul>
         </div>

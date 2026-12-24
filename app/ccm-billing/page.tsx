@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { CptTable, CtaBand, Faq, PageIntro, Toc } from "@/components/Blocks";
-import { JsonLd, breadcrumbs, faqPage, pageMetadata } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { JsonLd, articleSchema, breadcrumbs, faqPage, pageMetadata } from "@/lib/seo";
 
 const title = "CCM Billing Guide: CPT 99490, 99439, 99491";
 const description =
@@ -31,19 +30,11 @@ const faqs = [
   { q: "Can non-complex and complex CCM be billed together?", a: "No. In a given month a patient gets either non-complex CCM (99490 with 99439, or 99491 with 99437) or complex CCM (99487 with 99489), not both." },
   { q: "Does the patient have to pay for CCM?", a: "Medicare Part B cost-sharing applies to CCM, so the patient may owe coinsurance and their deductible. That is why consent must explain the cost before the first month is billed." },
   { q: "How much does Medicare pay for CCM?", a: "Payment depends on the code and the practice's location, and changes every year with the Physician Fee Schedule. Use the CMS Physician Fee Schedule look-up tool for your locality's current amounts." },
+  { q: "Can APCM and CCM be billed in the same month?", a: "Not by the same practitioner for the same patient. Advanced primary care management (HCPCS G0556, G0557 and G0558) is a flat monthly bundle, so a practice reports either APCM or CCM for a patient in a given month, and can switch from one month to the next." },
   { q: "Can more than one practice bill CCM for the same patient?", a: "Only one practitioner can be paid for CCM for a patient in a calendar month, so practices should agree who is managing the patient's chronic care." },
 ];
 
-const article = {
-  "@context": "https://schema.org",
-  "@type": "Article",
-  headline: title,
-  description,
-  dateModified: site.updated,
-  author: { "@type": "Organization", name: site.name, url: site.url },
-  publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: `${site.url}/brand/icon-512.png` } },
-  mainEntityOfPage: `${site.url}/ccm-billing`,
-};
+const article = articleSchema({ path: "/ccm-billing", title, description, published: "2026-12-13" });
 
 export default function CcmBillingPage() {
   return (
@@ -104,7 +95,7 @@ export default function CcmBillingPage() {
           <h3>Practitioner time and staff time are separate</h3>
           <p>99491 counts only the billing practitioner&apos;s own time. If the practitioner&apos;s time is used for 99491, it can&apos;t also count toward 99490 that month, and the two code families aren&apos;t billed together.</p>
           <h3>Consent must come first</h3>
-          <p>Record the patient&apos;s verbal or written consent, including that cost-sharing applies and that they can stop at any time, before billing the first month.</p>
+          <p>Record the patient&apos;s verbal or written consent, including that cost-sharing applies and that they can stop at any time, before billing the first month. Our <Link href="/ccm-patient-consent">CCM consent guide</Link> lists what to explain and document.</p>
           <h3>One practitioner per month</h3>
           <p>Only one practitioner is paid for CCM for a patient in a given month. Agree with other practices who manages the patient&apos;s chronic conditions.</p>
           <h3>The claim must match the record</h3>

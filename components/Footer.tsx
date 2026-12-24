@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 
 const groups = [
   { title: "Product", links: [["/features", "Features"], ["/integrations", "Integrations"], ["/features#time", "CCM time tracking"], ["/features#billing", "Billing and claims"], ["/security", "Security and access"]] },
-  { title: "Guides", links: [["/what-is-chronic-care-management", "What is chronic care management?"], ["/ccm-billing", "CCM billing and CPT codes"], ["/ccm-billing#faq", "CCM billing questions"]] },
+  { title: "Guides", links: [["/what-is-chronic-care-management", "What is chronic care management?"], ["/ccm-billing", "CCM billing and CPT codes"], ["/ccm-patient-consent", "CCM patient consent"], ["/ccm-care-plan", "CCM care plan requirements"]] },
   { title: "Company", links: [["/who-we-serve", "Who it's for"], ["/demo", "Request a demo"], [site.appUrl, "Sign in"]] },
 ];
 
@@ -35,7 +35,7 @@ export function Footer() {
         ))}
       </div>
       <div className="border-t border-leaf-line">
-        <div className="wrap flex flex-col gap-2 py-6 text-[13px] text-muted sm:flex-row sm:justify-between">
+        <div className="wrap flex flex-col gap-2 py-6 text-[13px] text-body sm:flex-row sm:justify-between">
           <p>© {new Date(site.updated).getFullYear()} {site.name}. All rights reserved.</p>
           <p>CPT is a registered trademark of the American Medical Association.</p>
         </div>

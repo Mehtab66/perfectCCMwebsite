@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { CtaBand, Faq, PageIntro, Toc } from "@/components/Blocks";
-import { JsonLd, breadcrumbs, faqPage, pageMetadata } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { JsonLd, articleSchema, breadcrumbs, faqPage, pageMetadata } from "@/lib/seo";
 
 const title = "What Is Chronic Care Management? CCM Guide";
 const description =
@@ -23,16 +22,7 @@ const faqs = [
   { q: "Is an initiating visit required?", a: "For a new patient, or one not seen in the past year, CCM starts with a face-to-face visit such as an evaluation and management visit, Annual Wellness Visit or Initial Preventive Physical Exam." },
 ];
 
-const article = {
-  "@context": "https://schema.org",
-  "@type": "Article",
-  headline: title,
-  description,
-  dateModified: site.updated,
-  author: { "@type": "Organization", name: site.name, url: site.url },
-  publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: `${site.url}/brand/icon-512.png` } },
-  mainEntityOfPage: `${site.url}/what-is-chronic-care-management`,
-};
+const article = articleSchema({ path: "/what-is-chronic-care-management", title, description, published: "2026-12-13" });
 
 export default function GuidePage() {
   return (
@@ -54,9 +44,9 @@ export default function GuidePage() {
 
           <h2 id="provide">What a practice must provide</h2>
           <ul>
-            <li><strong>Consent.</strong> Verbal or written, documented in the record, after telling the patient about cost-sharing and their right to stop.</li>
+            <li><strong>Consent.</strong> Verbal or written, documented in the record, after telling the patient about cost-sharing and their right to stop. See <Link href="/ccm-patient-consent">what CCM consent requires</Link>.</li>
             <li><strong>An initiating visit</strong> for new patients or those not seen in the last year.</li>
-            <li><strong>A comprehensive care plan</strong> covering problems, goals, symptoms to manage, interventions and medications, with a copy given to the patient.</li>
+            <li><strong>A comprehensive care plan</strong> covering problems, goals, symptoms to manage, interventions and medications, with a copy given to the patient. See <Link href="/ccm-care-plan">CCM care plan requirements</Link>.</li>
             <li><strong>Access to the care team at any hour</strong> for urgent needs, with a designated team member for continuity.</li>
             <li><strong>Care transitions</strong>: follow-up after hospital, emergency and facility discharges.</li>
             <li><strong>Coordination</strong> with specialists, home health, pharmacies and community services.</li>

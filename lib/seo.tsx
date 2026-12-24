@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site } from "./site";
+import { pageUpdated, site } from "./site";
 
 type PageSeo = { title: string; description: string; path: string; keywords?: string[] };
 
@@ -33,6 +33,23 @@ export function breadcrumbs(items: { name: string; path: string }[]) {
       name: item.name,
       item: item.path === "/" ? site.url : `${site.url}${item.path}`,
     })),
+  };
+}
+
+// Article markup for a guide. Dates come from the page list in lib/site.ts, so they stay accurate.
+export function articleSchema({ path, title, description, published }: { path: string; title: string; description: string; published: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description,
+    datePublished: published,
+    dateModified: pageUpdated(path),
+    inLanguage: "en-US",
+    image: `${site.url}${path}/opengraph-image`,
+    author: { "@type": "Organization", name: site.name, url: site.url },
+    publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: `${site.url}/brand/icon-512.png` } },
+    mainEntityOfPage: `${site.url}${path}`,
   };
 }
 

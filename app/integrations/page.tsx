@@ -3,9 +3,9 @@ import { CheckList, CtaBand, Faq, IntegrationGrid, PageIntro, Shot } from "@/com
 import { JsonLd, breadcrumbs, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Integrations: eClinicalWorks, athenahealth, Twilio, RingCentral",
+  title: "CCM Integrations: eClinicalWorks, athenahealth, Twilio",
   description:
-    "Perfect CCM connects to FHIR-enabled EHRs such as eClinicalWorks, athenahealth and Epic, places patient calls through Twilio or RingCentral, schedules Google Meet meetings and produces CMS-1500 and 837P claim files.",
+    "Connect Perfect CCM to eClinicalWorks, athenahealth and other FHIR EHRs, call patients through Twilio or RingCentral, and export CMS-1500 and 837P claims.",
   path: "/integrations",
   keywords: ["CCM software EHR integration", "eClinicalWorks CCM integration", "eCW chronic care management", "FHIR care plan", "Twilio patient calling", "RingCentral CCM", "athenahealth CCM integration", "837P clearinghouse upload"],
 });
