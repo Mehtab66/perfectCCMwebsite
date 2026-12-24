@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CtaBand, Faq, PageIntro, Toc } from "@/components/Blocks";
+import { CtaBand, Faq, GuideLinks, PageIntro, Toc } from "@/components/Blocks";
 import { JsonLd, articleSchema, breadcrumbs, faqPage, pageMetadata } from "@/lib/seo";
 
 const path = "/ccm-care-plan";
@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
 
 const crumbs = [
   { name: "Home", path: "/" },
-  { name: "What is chronic care management?", path: "/what-is-chronic-care-management" },
+  { name: "CCM guides", path: "/ccm-guides" },
   { name: "CCM care plan", path },
 ];
 
@@ -125,6 +125,7 @@ export default function CarePlanGuidePage() {
       </article>
 
       <Faq items={faqs} title="Common questions about CCM care plans" />
+      <GuideLinks current="/ccm-care-plan" />
       <CtaBand title="Build, approve and share care plans in one place" text="See how Perfect CCM drafts, versions and sends care plans to the physician's EHR." />
     </>
   );

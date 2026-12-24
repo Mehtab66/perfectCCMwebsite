@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { CtaBand, Faq, PageIntro, Toc } from "@/components/Blocks";
+import { CtaBand, Faq, GuideLinks, PageIntro, Toc } from "@/components/Blocks";
 import { JsonLd, articleSchema, breadcrumbs, faqPage, pageMetadata } from "@/lib/seo";
 
-const title = "What Is Chronic Care Management? CCM Guide";
+const title = "What Is CCM? Chronic Care Management Explained";
 const description =
   "A plain guide to Medicare chronic care management: what CCM is, who is eligible, what practices must provide, and how to start a CCM program.";
 
@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
   keywords: ["what is chronic care management", "CCM requirements", "CCM eligibility", "Medicare CCM program", "how to start a CCM program", "comprehensive care plan"],
 });
 
-const crumbs = [{ name: "Home", path: "/" }, { name: "What is chronic care management?", path: "/what-is-chronic-care-management" }];
+const crumbs = [{ name: "Home", path: "/" }, { name: "CCM guides", path: "/ccm-guides" }, { name: "What is CCM?", path: "/what-is-chronic-care-management" }];
 
 const faqs = [
   { q: "Who is eligible for chronic care management?", a: "Medicare patients with two or more chronic conditions expected to last at least 12 months, or until death, that put them at significant risk of death, acute exacerbation or decompensation, or functional decline." },
@@ -30,7 +30,7 @@ export default function GuidePage() {
       <JsonLd data={breadcrumbs(crumbs)} />
       <JsonLd data={article} />
       <JsonLd data={faqPage(faqs)} />
-      <PageIntro crumbs={crumbs} title="What is chronic care management?">
+      <PageIntro crumbs={crumbs} title="What is chronic care management (CCM)?">
         <p>Chronic care management (CCM) is a Medicare-covered service where a practice&apos;s care team supports patients with multiple chronic conditions between office visits, and is paid monthly for that time.</p>
       </PageIntro>
 
@@ -75,6 +75,7 @@ export default function GuidePage() {
       </article>
 
       <Faq items={faqs} title="Common questions about CCM" />
+      <GuideLinks current="/what-is-chronic-care-management" title="Read more about CCM" />
       <CtaBand title="Ready to start or grow a CCM program?" text="We'll show you enrollment, care plans and month-end billing in Perfect CCM." />
     </>
   );

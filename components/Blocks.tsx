@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { site } from "@/lib/site";
+import { guides, site } from "@/lib/site";
 
 // ---------- Small icons (line style, same family as the app's lucide icons) ----------
 
@@ -246,6 +246,28 @@ export function CtaBand({ title = "See Perfect CCM with your own patients and wo
             </div>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+// Links to the other CCM guides, from the list in lib/site.ts.
+export function GuideLinks({ current, title = "More CCM guides" }: { current?: string; title?: string }) {
+  const items = guides.filter((guide) => guide.path !== current);
+  return (
+    <section aria-labelledby="guides-h" className="border-t border-line bg-mist-50 py-16 sm:py-20">
+      <div className="wrap">
+        <h2 id="guides-h" className="h2">{title}</h2>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((guide) => (
+            <li key={guide.path}>
+              <Link href={guide.path} className="card card-hover block h-full p-5">
+                <span className="text-[16.5px] font-semibold text-ink">{guide.title}</span>
+                <span className="mt-1.5 block text-[15px] leading-relaxed text-body">{guide.text}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

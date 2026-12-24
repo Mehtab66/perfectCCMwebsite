@@ -46,11 +46,26 @@ export const pages = [
   { path: "/integrations", updated: "2026-12-24", priority: 0.8 },
   { path: "/ccm-billing", updated: "2026-12-24", priority: 0.9 },
   { path: "/what-is-chronic-care-management", updated: "2026-12-24", priority: 0.8 },
+  { path: "/ccm-guides", updated: "2026-12-24", priority: 0.8 },
+  { path: "/ccm-chronic-conditions", updated: "2026-12-24", priority: 0.7 },
+  { path: "/apcm-vs-ccm", updated: "2026-12-24", priority: 0.7 },
+  { path: "/ccm-audit-checklist", updated: "2026-12-24", priority: 0.7 },
   { path: "/ccm-patient-consent", updated: "2026-12-24", priority: 0.7 },
   { path: "/ccm-care-plan", updated: "2026-12-24", priority: 0.7 },
   { path: "/who-we-serve", updated: "2026-12-24", priority: 0.7 },
   { path: "/security", updated: "2026-12-22", priority: 0.6 },
   { path: "/demo", updated: "2026-12-13", priority: 0.7 },
+] as const;
+
+// The CCM guides, in reading order. The guides hub, the CCM pillar page and related-guide links use this list.
+export const guides = [
+  { path: "/what-is-chronic-care-management", title: "What is chronic care management (CCM)?", text: "Who qualifies, what a practice must provide and how a CCM program starts." },
+  { path: "/ccm-chronic-conditions", title: "Chronic conditions that qualify for CCM", text: "The Medicare rule for qualifying conditions, with common examples and ICD-10 codes." },
+  { path: "/ccm-billing", title: "CCM billing and CPT codes", text: "99490, 99439, 99491, 99437, 99487 and 99489: minutes, rules and denials." },
+  { path: "/apcm-vs-ccm", title: "APCM vs CCM", text: "Advanced primary care management codes G0556 to G0558 compared with time-based CCM." },
+  { path: "/ccm-patient-consent", title: "CCM patient consent", text: "The five things to tell patients, verbal or written consent and what to document." },
+  { path: "/ccm-care-plan", title: "CCM care plan requirements", text: "What goes in a comprehensive care plan, with a template." },
+  { path: "/ccm-audit-checklist", title: "CCM audit checklist", text: "What to check in each billed patient-month before an auditor does." },
 ] as const;
 
 export function pageUpdated(path: string) {
@@ -61,7 +76,7 @@ export const nav = [
   { href: "/features", label: "Features", hint: "Everything the care team uses" },
   { href: "/integrations", label: "Integrations", hint: "EHR, phone, calendar and claims" },
   { href: "/ccm-billing", label: "CCM billing", hint: "CPT codes and billing rules" },
-  { href: "/what-is-chronic-care-management", label: "CCM guide", hint: "What CCM is and who qualifies" },
+  { href: "/ccm-guides", label: "CCM guides", hint: "What CCM is, billing, consent and care plans" },
   { href: "/who-we-serve", label: "Who it's for", hint: "Practices and care team roles" },
   { href: "/security", label: "Security", hint: "Access control and audit log" },
 ] as const;

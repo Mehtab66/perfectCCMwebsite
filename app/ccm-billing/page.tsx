@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CptTable, CtaBand, Faq, PageIntro, Toc } from "@/components/Blocks";
+import { CptTable, CtaBand, Faq, GuideLinks, PageIntro, Toc } from "@/components/Blocks";
 import { JsonLd, articleSchema, breadcrumbs, faqPage, pageMetadata } from "@/lib/seo";
 
 const title = "CCM Billing Guide: CPT 99490, 99439, 99491";
@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
   keywords: ["CCM billing", "CCM CPT codes", "99490 billing requirements", "99439 add-on code", "99491 vs 99490", "complex chronic care management 99487", "CCM billing rules"],
 });
 
-const crumbs = [{ name: "Home", path: "/" }, { name: "CCM billing", path: "/ccm-billing" }];
+const crumbs = [{ name: "Home", path: "/" }, { name: "CCM guides", path: "/ccm-guides" }, { name: "CCM billing", path: "/ccm-billing" }];
 
 const codes = [
   { code: "99490", name: "Non-complex CCM, clinical staff", time: "At least 20 minutes", note: "The base CCM code. Time by nurses, medical assistants and other clinical staff under general supervision." },
@@ -114,6 +114,7 @@ export default function CcmBillingPage() {
       </article>
 
       <Faq items={faqs} title="CCM billing questions" />
+      <GuideLinks current="/ccm-billing" />
       <CtaBand title="Bill every CCM month with confidence" text="See how Perfect CCM turns logged minutes into the right codes and a clean claim." />
     </>
   );

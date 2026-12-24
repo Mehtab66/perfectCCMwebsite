@@ -6,12 +6,12 @@ import { site } from "@/lib/site";
 
 export const metadata = {
   ...pageMetadata({
-    title: "Perfect CCM | Chronic Care Management Software",
+    title: "Perfect CCM | CCM Software for Chronic Care Management",
     description:
       "Chronic care management software for medical practices: enrollment, care plans, CCM time tracking, billing review and Medicare claims, with EHR, phone and AI help built in.",
     path: "/",
   }),
-  title: { absolute: "Perfect CCM | Chronic Care Management Software" },
+  title: { absolute: "Perfect CCM | CCM Software for Chronic Care Management" },
 };
 
 const headline = ["Run your CCM program", "without the spreadsheets."];

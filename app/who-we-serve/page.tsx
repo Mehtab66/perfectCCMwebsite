@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CtaBand, Faq, FeatureList, PageIntro } from "@/components/Blocks";
+import { CtaBand, Faq, FeatureList, GuideLinks, PageIntro } from "@/components/Blocks";
 import { JsonLd, breadcrumbs, faqPage, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -73,26 +73,7 @@ export default function WhoPage() {
           <FeatureList items={partners} />
         </div>
       </section>
-      <section aria-labelledby="guides-h" className="border-t border-line bg-mist-50 py-16 sm:py-20">
-        <div className="wrap">
-          <h2 id="guides-h" className="h2">New to chronic care management?</h2>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              ["/what-is-chronic-care-management", "What is chronic care management?", "Who qualifies and what a practice must provide."],
-              ["/ccm-billing", "CCM billing and CPT codes", "Each code, the minutes it needs and the rules between them."],
-              ["/ccm-patient-consent", "CCM patient consent", "What to tell patients and what to document."],
-              ["/ccm-care-plan", "CCM care plan requirements", "What goes in the plan and how to keep it current."],
-            ].map(([href, label, text]) => (
-              <li key={href}>
-                <Link href={href} className="card card-hover block h-full p-5">
-                  <span className="text-[16px] font-semibold text-ink">{label}</span>
-                  <span className="mt-1.5 block text-[15px] leading-relaxed text-body">{text}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <GuideLinks title="New to chronic care management?" />
       <Faq items={faqs} title="Questions practices ask" />
       <CtaBand />
     </>
