@@ -5,13 +5,14 @@ import { site } from "@/lib/site";
 const groups = [
   { title: "Product", links: [["/features", "Features"], ["/integrations", "Integrations"], ["/features#time", "CCM time tracking"], ["/features#billing", "Billing and claims"], ["/security", "Security and access"]] },
   { title: "Guides", links: [["/what-is-chronic-care-management", "What is chronic care management?"], ["/ccm-billing", "CCM billing and CPT codes"], ["/ccm-patient-consent", "CCM patient consent"], ["/ccm-care-plan", "CCM care plan requirements"]] },
+  { title: "Integrations", links: [["/integrations/eclinicalworks", "eClinicalWorks"], ["/integrations/athenahealth", "athenahealth"], ["/integrations/epic", "Epic"], ["/integrations/twilio", "Twilio"], ["/integrations/ringcentral", "RingCentral"]] },
   { title: "Company", links: [["/who-we-serve", "Who it's for"], ["/demo", "Request a demo"], [site.appUrl, "Sign in"]] },
 ];
 
 export function Footer() {
   return (
     <footer className="border-t border-leaf-line bg-leaf text-body">
-      <div className="wrap grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.3fr_1fr]">
+      <div className="wrap grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.3fr_1fr_1fr]">
         <div>
           <Image src="/brand/logo.svg" alt={site.name} width={156} height={36} unoptimized />
           <p className="mt-5 max-w-[34ch] text-[15px] leading-relaxed">

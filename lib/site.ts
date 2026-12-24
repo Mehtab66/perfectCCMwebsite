@@ -42,8 +42,8 @@ export const indexable =
 // "updated" is the date the page's content last changed in a meaningful way.
 export const pages = [
   { path: "/", updated: "2026-12-24", priority: 1 },
-  { path: "/features", updated: "2026-12-22", priority: 0.9 },
-  { path: "/integrations", updated: "2026-12-22", priority: 0.8 },
+  { path: "/features", updated: "2026-12-24", priority: 0.9 },
+  { path: "/integrations", updated: "2026-12-24", priority: 0.8 },
   { path: "/ccm-billing", updated: "2026-12-24", priority: 0.9 },
   { path: "/what-is-chronic-care-management", updated: "2026-12-24", priority: 0.8 },
   { path: "/ccm-patient-consent", updated: "2026-12-24", priority: 0.7 },

@@ -56,7 +56,7 @@ const aiPoints = [
 const faqs = [
   { q: "What is chronic care management software?", a: "Chronic care management (CCM) software helps a medical practice run the monthly care management service Medicare pays for. It records patient consent, keeps a comprehensive care plan, tracks the clinical staff time spent each calendar month and turns that time into a claim with the right CPT codes." },
   { q: "Does Perfect CCM integrate with eClinicalWorks (eCW) or my EHR?", a: "Perfect CCM connects to EHRs through a FHIR endpoint and sends each approved care plan to the physician's record. That covers eClinicalWorks (eCW), athenahealth, Epic and other FHIR-enabled systems. Tell us which EHR you use and we'll confirm the setup during your demo." },
-  { q: "Which phone systems does it work with?", a: "Patient calls can go through Twilio or RingCentral, and each call's outcome and length are saved to the chart. Colleagues can also message, call and video call each other inside Perfect CCM. If your practice uses a different phone system, ask us about it." },
+  { q: "Which phone systems does it work with?", a: "Patient calls go through Twilio today, with RingCentral coming soon, and each call's outcome and length are saved to the chart. Colleagues can also message, call and video call each other inside Perfect CCM. If your practice uses a different phone system, ask us about it." },
   { q: "Does Perfect CCM use AI?", a: "Yes, once an administrator turns it on. AI can tidy rough call notes into a chart note, summarize a patient's last 90 days and suggest goals for a draft care plan, with names and IDs removed before anything is sent. Team voice and video calls get a transcript and a short summary with action items, which only the people on the call can read." },
   { q: "Which CCM codes does Perfect CCM support?", a: "All six: 99490 and add-on 99439 for clinical staff time, 99491 and add-on 99437 for time the billing practitioner spends personally, and 99487 and add-on 99489 for complex CCM. Codes are suggested from the minutes, and a billing specialist approves every claim." },
   { q: "Can Perfect CCM send claims to Medicare?", a: "Perfect CCM builds a validated CMS-1500 PDF and an 837P file for every approved month. Your team uploads the 837P to your clearinghouse or payer portal, or mails the CMS-1500. Payments, adjustments, denials and secondary claims are then tracked in Perfect CCM." },
@@ -74,7 +74,7 @@ const softwareApp = {
   image: `${site.url}${screens.dashboard.src}`,
   screenshot: Object.values(screens).map((item) => ({ "@type": "ImageObject", url: `${site.url}${item.src}`, caption: item.alt })),
   description: site.description,
-  featureList: ["CCM time tracking", "Daily call list", "Care plans", "Billing review", "CMS-1500 and 837P claims", "EHR integration (FHIR): eClinicalWorks, athenahealth", "Twilio and RingCentral calling", "Video calls", "AI call transcripts and summaries", "AI note help", "Google Calendar and Meet", "19 program reports", "Audit log"],
+  featureList: ["CCM time tracking", "Daily call list", "Care plans", "Billing review", "CMS-1500 and 837P claims", "EHR integration (FHIR): eClinicalWorks, athenahealth", "Twilio calling", "Video calls", "AI call transcripts and summaries", "AI note help", "Google Calendar and Meet", "19 program reports", "Audit log"],
   audience: { "@type": "Audience", audienceType: "Medical practices, care coordinators, providers and medical billing teams" },
   publisher: { "@type": "Organization", name: site.name, url: site.url },
 };
@@ -145,14 +145,14 @@ export default function Home() {
             <div className="reveal flex flex-col justify-between overflow-hidden rounded-[22px] border border-teal-200 bg-[linear-gradient(160deg,#e3f4f1_0%,#ffffff_75%)] p-7">
               <div>
                 <h3 className="text-[20px] font-semibold tracking-tight text-ink">Connected to the tools you already use</h3>
-                <p className="mt-2 max-w-[52ch] text-[15px] leading-relaxed text-body">Care plans to eClinicalWorks, athenahealth and other FHIR EHRs. Patient calls through Twilio or RingCentral.</p>
+                <p className="mt-2 max-w-[52ch] text-[15px] leading-relaxed text-body">Care plans to eClinicalWorks, athenahealth and Epic. Patient calls through Twilio, with RingCentral coming soon.</p>
               </div>
               <div className="mt-8 grid grid-cols-2 gap-2.5">
-                {[["ehr", "eClinicalWorks"], ["ehr", "athenahealth"], ["phone", "Twilio"], ["phone", "RingCentral"], ["calendar", "Google Meet"], ["claim", "837P claims"]].map(([icon, label]) => (
-                  <div key={label} className="flex items-center gap-2.5 rounded-xl border border-leaf-line bg-white px-3 py-2.5 text-[14px] font-medium text-ink">
+                {[["ehr", "eClinicalWorks", "/integrations/eclinicalworks"], ["ehr", "athenahealth", "/integrations/athenahealth"], ["ehr", "Epic", "/integrations/epic"], ["phone", "Twilio", "/integrations/twilio"], ["phone", "RingCentral", "/integrations/ringcentral"], ["claim", "837P claims", "/ccm-billing"]].map(([icon, label, href]) => (
+                  <Link key={label} href={href} className="flex items-center gap-2.5 rounded-xl border border-leaf-line bg-white px-3 py-2.5 text-[14px] font-medium text-ink transition-colors hover:border-teal-200">
                     <span className="grid h-7 w-7 place-items-center rounded-lg bg-teal-100 text-teal-darker"><Icon name={icon} size={15} /></span>
                     {label}
-                  </div>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -223,7 +223,7 @@ export default function Home() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="reveal max-w-2xl">
               <h2 id="int-h" className="h2">Connects to your EHR, phones and calendar</h2>
-              <p className="lede mt-4">eClinicalWorks, athenahealth, Twilio, RingCentral, Google and your clearinghouse, so nobody types the same thing twice.</p>
+              <p className="lede mt-4">eClinicalWorks, athenahealth, Epic, Twilio, Google and your clearinghouse, so nobody types the same thing twice.</p>
             </div>
             <Link href="/integrations" className="btn btn-ghost">All integrations</Link>
           </div>

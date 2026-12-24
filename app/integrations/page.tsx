@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { CheckList, CtaBand, Faq, IntegrationGrid, PageIntro, Shot } from "@/components/Blocks";
 import { JsonLd, breadcrumbs, pageMetadata } from "@/lib/seo";
+import { integrationPages, statusLabel } from "@/lib/integrations";
 
 export const metadata = pageMetadata({
   title: "CCM Integrations: eClinicalWorks, athenahealth, Twilio",
   description:
-    "Connect Perfect CCM to eClinicalWorks, athenahealth and other FHIR EHRs, call patients through Twilio or RingCentral, and export CMS-1500 and 837P claims.",
+    "Connect Perfect CCM to eClinicalWorks, athenahealth and other FHIR EHRs, call patients through Twilio, and export CMS-1500 and 837P claims. RingCentral calling is coming soon.",
   path: "/integrations",
   keywords: ["CCM software EHR integration", "eClinicalWorks CCM integration", "eCW chronic care management", "FHIR care plan", "Twilio patient calling", "RingCentral CCM", "athenahealth CCM integration", "837P clearinghouse upload"],
 });
@@ -21,7 +22,7 @@ const flow = [
 const faqs = [
   { q: "Does Perfect CCM work with eClinicalWorks (eCW)?", a: "Perfect CCM sends approved care plans to EHRs through a FHIR endpoint. eClinicalWorks offers FHIR APIs, as do athenahealth and Epic. Tell us which EHR and version your practice runs and we'll confirm the connection during your demo." },
   { q: "Do patients' phone minutes count as CCM time?", a: "No. The length of each call is saved on the call record, but qualifying CCM time is logged separately against the activity, because Medicare counts the care work, not the ring time." },
-  { q: "Which phone systems can we use?", a: "Patient calls can go through Twilio or RingCentral. If your practice uses another phone system, ask us about it before you start." },
+  { q: "Which phone systems can we use?", a: "Patient calls go through Twilio today, and RingCentral calling is coming soon. If your practice uses another phone system, ask us about it before you start." },
   { q: "Do you send claims to a clearinghouse?", a: "Perfect CCM produces a validated 837P file and a CMS-1500 PDF for every approved month. Your team uploads the 837P to your clearinghouse or payer portal, then records payments, adjustments and denials back in Perfect CCM." },
   { q: "Is patient information sent to Google?", a: "Only meetings you create go to Google Calendar, and the meeting form reminds staff not to put patient names or health details in titles or notes. ICD-10 searches send only the typed search words, never patient data." },
 ];
@@ -35,8 +36,24 @@ export default function IntegrationsPage() {
         title="Integrations for your EHR, phone system, calendar and claims"
         actions={<><Link href="/demo" className="btn btn-primary">Ask about your systems</Link><Link href="/features" className="btn btn-ghost">See all features</Link></>}
       >
-        <p>Perfect CCM fits around the systems your practice already runs: eClinicalWorks, athenahealth and other FHIR-enabled EHRs, phone calling through Twilio or RingCentral, Google Calendar and Meet, and claim files your clearinghouse accepts.</p>
+        <p>Perfect CCM fits around the systems your practice already runs: eClinicalWorks, athenahealth and other FHIR-enabled EHRs, phone calling through Twilio (RingCentral coming soon), Google Calendar and Meet, and claim files your clearinghouse accepts.</p>
       </PageIntro>
+
+      <section aria-labelledby="systems-h" className="pt-16 sm:pt-20">
+        <div className="wrap">
+          <h2 id="systems-h" className="h2">Find your EHR or phone system</h2>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {integrationPages.map((item) => (
+              <li key={item.slug}>
+                <Link href={`/integrations/${item.slug}`} className="card card-hover block h-full p-5">
+                  <span className="text-[17px] font-semibold text-ink">{item.name}</span>
+                  <span className="mt-1 block text-[14px] text-body">{item.kind}: {statusLabel[item.status]}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section aria-labelledby="all-h" className="py-16 sm:py-20">
         <div className="wrap">
@@ -73,7 +90,7 @@ export default function IntegrationsPage() {
           <div>
             <h2 id="phone-h" className="h2">Call patients without leaving the chart</h2>
             <p className="lede mt-5">Coordinators call straight from the call list or the patient record. Every call is saved with its outcome and length.</p>
-            <CheckList className="mt-7" items={["Patient calls placed through Twilio or RingCentral", "Outcome, length and notes saved to the chart", "Callbacks and reschedules in one step", "Team voice and video calls with AI summaries"]} />
+            <CheckList className="mt-7" items={["Patient calls placed through Twilio, RingCentral coming soon", "Outcome, length and notes saved to the chart", "Callbacks and reschedules in one step", "Team voice and video calls with AI summaries"]} />
           </div>
         </div>
       </section>
