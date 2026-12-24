@@ -208,3 +208,24 @@ The site is new, has no links from other sites yet, and competes with companies 
 | 3 | Ask 2–3 current practices for an honest review on G2 or Capterra | You |
 | 3 | Publish the CCM audit checklist (links to the audit pack feature) | Me, on your approval |
 | 4 | Review Search Console: queries with impressions but few clicks get title and description rewrites; pages "Discovered – not indexed" get more internal links | Me, with an export from you |
+
+---
+
+## Round 3 (24 December 2026, night)
+
+| # | Change | Why |
+| --- | --- | --- |
+| 26 | New `/ccm-guides` hub listing every guide in reading order; nav item "CCM guides" points to it; breadcrumbs on guides go through it | One strong topic page for "CCM" searches, linking to every article |
+| 27 | New guide `/apcm-vs-ccm` (CMS APCM page, updated 8 Dec 2026; AAFP) | Searches for APCM, G0556–G0558 and "APCM vs CCM"; the app supports both |
+| 28 | New guide `/ccm-chronic-conditions` with the CMS rule and 38 common conditions grouped by body system with ICD-10 categories (from the app's Revenue finder groups) | Searches like "CCM eligible conditions", "chronic conditions list for CCM" |
+| 29 | New guide `/ccm-audit-checklist` | Searches like "CCM audit checklist", "CCM documentation requirements"; links to the audit pack |
+| 30 | Homepage title now "Perfect CCM \| CCM Software for Chronic Care Management"; pillar page now "What Is CCM? Chronic Care Management Explained" with H1 "What is chronic care management (CCM)?" | Puts the short term "CCM" where Google weighs it most, without repeating it unnaturally |
+| 31 | Every guide ends with links to the other guides; footer Guides column lists them | Internal links spread authority and help Google find every article |
+| 32 | Search Console and Bing verification by HTML tag, from `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and `NEXT_PUBLIC_BING_SITE_VERIFICATION` | DNS is on the client's Cloudflare; this needs no DNS change |
+| 33 | IndexNow: `/indexnow.txt` serves `INDEXNOW_KEY`; `npm run indexnow` sends the live sitemap's URLs | Bing and others learn about new pages immediately |
+
+Sitemap: 19 URLs. Crawl: all 200, one H1 each, unique titles and descriptions, valid JSON-LD, Open Graph images on every page.
+
+A note on ranking for "CCM" alone: the term is short and has other meanings (for example, a nursing case manager certification), so Google mixes results. Pages that win it are the ones with the most relevant, linked content about chronic care management. The hub, the pillar page and the guides are built for that; links from other sites decide the rest.
+
+Setup steps for Search Console, Bing, IndexNow, analytics and listings: see `docs/seo/SEARCH-TOOLS-SETUP.md`.
