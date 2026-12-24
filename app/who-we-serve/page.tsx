@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { CtaBand, FeatureList, PageIntro } from "@/components/Blocks";
-import { JsonLd, breadcrumbs, pageMetadata } from "@/lib/seo";
+import { CtaBand, Faq, FeatureList, PageIntro } from "@/components/Blocks";
+import { JsonLd, breadcrumbs, faqPage, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "CCM Software for Practices and Care Teams",
   description:
-    "Chronic care management software for primary care and specialty practices, and for every role on the care team, from coordinators to billing.",
+    "Chronic care management software for primary care, specialty practices and multi-provider groups, for every care team role, and for home health, palliative and skilled nursing partners.",
   path: "/who-we-serve",
   keywords: ["CCM software for primary care", "care coordinator software", "CCM for specialty practices", "chronic care management for clinics"],
 });
@@ -27,10 +27,25 @@ const roles = [
   { icon: "discharge", title: "Home health partners", text: "Refer patients for enrollment and see the status of each referral, limited to the patients you referred." },
 ];
 
+const partners = [
+  { title: "Home health agencies", text: "Refer patients for enrollment and track each referral until it is closed." },
+  { title: "Home care", text: "Enroll the clients you share with the practice and follow them in the same record as their care team." },
+  { title: "Palliative care", text: "Follow seriously ill patients you share with the practice, alongside the practice's care team." },
+  { title: "Skilled nursing facilities", text: "Follow residents you share with the practice, with access limited to those residents." },
+];
+
+const faqs = [
+  { q: "Does Perfect CCM work for a small practice?", a: "Yes. A practice can start with one provider and one care coordinator. Each person signs in with their own account and role, and more providers, staff and partners can be added later." },
+  { q: "Can we run CCM for several providers?", a: "Yes. Time is logged per patient and each patient-month is billed under the right billing and rendering provider, so a shared care management team can work for several providers." },
+  { q: "Can specialists use Perfect CCM?", a: "Yes. Any practice that manages patients' chronic conditions month to month can run a CCM program, including cardiology, endocrinology, nephrology and pulmonology practices." },
+  { q: "What do partner organizations see?", a: "Only the patients they referred or are working with. Partners can't open the rest of the practice's patients, and every view is recorded in the audit log." },
+];
+
 export default function WhoPage() {
   return (
     <>
       <JsonLd data={breadcrumbs(crumbs)} />
+      <JsonLd data={faqPage(faqs)} />
       <PageIntro crumbs={crumbs} title="Built for the practices and people who run CCM" actions={<Link href="/demo" className="btn btn-primary">Request a demo</Link>}>
         <p>Chronic care management takes a team. Perfect CCM gives each person on it a screen made for their part of the work.</p>
       </PageIntro>
@@ -49,6 +64,36 @@ export default function WhoPage() {
           <FeatureList items={roles} />
         </div>
       </section>
+      <section aria-labelledby="partners-h" className="py-16 sm:py-20">
+        <div className="wrap grid gap-8 lg:grid-cols-[1fr_2.2fr] lg:gap-16">
+          <div>
+            <h2 id="partners-h" className="h2">Partner programs</h2>
+            <p className="mt-4 max-w-[38ch] text-[17px] leading-relaxed text-body">Organizations that care for the same patients work in the same record as the practice, each limited to their own patients.</p>
+          </div>
+          <FeatureList items={partners} />
+        </div>
+      </section>
+      <section aria-labelledby="guides-h" className="border-t border-line bg-mist-50 py-16 sm:py-20">
+        <div className="wrap">
+          <h2 id="guides-h" className="h2">New to chronic care management?</h2>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["/what-is-chronic-care-management", "What is chronic care management?", "Who qualifies and what a practice must provide."],
+              ["/ccm-billing", "CCM billing and CPT codes", "Each code, the minutes it needs and the rules between them."],
+              ["/ccm-patient-consent", "CCM patient consent", "What to tell patients and what to document."],
+              ["/ccm-care-plan", "CCM care plan requirements", "What goes in the plan and how to keep it current."],
+            ].map(([href, label, text]) => (
+              <li key={href}>
+                <Link href={href} className="card card-hover block h-full p-5">
+                  <span className="text-[16px] font-semibold text-ink">{label}</span>
+                  <span className="mt-1.5 block text-[15px] leading-relaxed text-body">{text}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <Faq items={faqs} title="Questions practices ask" />
       <CtaBand />
     </>
   );
