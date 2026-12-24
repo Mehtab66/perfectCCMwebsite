@@ -28,9 +28,34 @@ export const site = {
     "eClinicalWorks CCM",
     "FHIR care plan integration",
   ],
-  // The date the content was last reviewed; used in the sitemap.
-  updated: "2026-12-13",
+  // The date the content was last reviewed; used in the footer and as the fallback page date.
+  updated: "2026-12-24",
 } as const;
+
+// Only the live site may be indexed. Vercel preview and development deployments, and any copy
+// run with SITE_INDEXING=off, tell search engines to stay away so they never compete with the real pages.
+export const indexable =
+  process.env.SITE_INDEXING !== "off" &&
+  (process.env.VERCEL_ENV ? process.env.VERCEL_ENV === "production" : process.env.NODE_ENV === "production");
+
+// Every public, indexable page: the sitemap is built from this list, so add new pages here.
+// "updated" is the date the page's content last changed in a meaningful way.
+export const pages = [
+  { path: "/", updated: "2026-12-24", priority: 1 },
+  { path: "/features", updated: "2026-12-22", priority: 0.9 },
+  { path: "/integrations", updated: "2026-12-22", priority: 0.8 },
+  { path: "/ccm-billing", updated: "2026-12-24", priority: 0.9 },
+  { path: "/what-is-chronic-care-management", updated: "2026-12-24", priority: 0.8 },
+  { path: "/ccm-patient-consent", updated: "2026-12-24", priority: 0.7 },
+  { path: "/ccm-care-plan", updated: "2026-12-24", priority: 0.7 },
+  { path: "/who-we-serve", updated: "2026-12-24", priority: 0.7 },
+  { path: "/security", updated: "2026-12-22", priority: 0.6 },
+  { path: "/demo", updated: "2026-12-13", priority: 0.7 },
+] as const;
+
+export function pageUpdated(path: string) {
+  return pages.find((page) => page.path === path)?.updated ?? site.updated;
+}
 
 export const nav = [
   { href: "/features", label: "Features", hint: "Everything the care team uses" },

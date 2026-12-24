@@ -4,7 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { indexable, site } from "@/lib/site";
 
 // Inter: the font the app's screens use. Served from this site, no request to Google.
 const inter = localFont({
@@ -20,6 +20,8 @@ const jakarta = localFont({
   variable: "--font-jakarta",
   weight: "200 800",
   display: "swap",
+  // Only used if Inter fails to load, so it isn't downloaded up front.
+  preload: false,
 });
 
 
@@ -36,7 +38,6 @@ export const metadata: Metadata = {
   creator: site.name,
   publisher: site.name,
   category: "Healthcare software",
-  alternates: { canonical: "/" },
   formatDetection: { telephone: false, email: false, address: false },
   openGraph: {
     type: "website",
@@ -47,7 +48,9 @@ export const metadata: Metadata = {
     description: site.description,
   },
   twitter: { card: "summary_large_image", title: `${site.name} | Chronic Care Management Software`, description: site.description },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  robots: indexable
+    ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } }
+    : { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
@@ -63,6 +66,7 @@ const organization = {
   url: site.url,
   logo: `${site.url}/brand/icon-512.png`,
   email: site.email,
+  contactPoint: { "@type": "ContactPoint", contactType: "sales", email: site.email, availableLanguage: "English" },
   description: site.description,
 };
 
@@ -72,6 +76,7 @@ const website = {
   name: site.name,
   url: site.url,
   inLanguage: "en-US",
+  publisher: { "@type": "Organization", name: site.name, url: site.url },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
