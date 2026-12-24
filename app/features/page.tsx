@@ -21,7 +21,7 @@ const groups = [
     items: [
       { icon: "queue", title: "Daily work queue", text: "A ranked list for each coordinator: patients due for outreach, months short of 20 minutes, care plans due for review and new discharges." },
       { icon: "consent", title: "Enrollment and consent", text: "Register patients, record eligible chronic conditions and store consent with the date, method and the staff member who took it." },
-      { icon: "plan", title: "Comprehensive care plans", text: "Goals, symptoms, interventions and medications for each condition. Staff draft, the provider reviews and approves, and every version is kept." },
+      { icon: "plan", title: "Comprehensive care plans", text: "Goals, symptoms, interventions and medications for each condition. Each practice chooses who writes plans and whether a doctor must approve them, edits during review are tracked, and every version is kept." },
       { icon: "discharge", title: "Discharge follow-up", text: "Hospital and emergency discharges appear as tasks so the team can reach the patient quickly after a transition of care." },
       { icon: "phone", title: "Calling from the chart", text: "Call patients from their record. The call's duration and your notes are saved to the chart, ready to log toward the month's minutes." },
       { icon: "calendar", title: "Team meetings and calls", text: "Schedule care team meetings and calls from Perfect CCM, linked to your Google calendar." },

@@ -164,3 +164,47 @@ Off-site, in priority order: claim and complete Capterra, Software Advice and G2
 - After deploying: Search Console URL Inspection for each new page, Rich Results Test, PageSpeed Insights.
 
 No ranking or traffic outcome is guaranteed; these changes remove technical obstacles and add useful, accurate content for the searches the product serves.
+
+---
+
+## Round 2 (24 December 2026, evening)
+
+### What was found
+
+| # | Priority | Issue | Status |
+| --- | --- | --- | --- |
+| 21 | P0 | The site doesn't appear in search results yet, even for its own name. Google most likely hasn't indexed it. Nothing on the site blocks crawling, so Search Console is what gets it indexed | Needs you: see "First 30 days" |
+| 22 | P1 | No page targets "<EHR> + CCM" searches (eClinicalWorks, athenahealth, Epic) or the phone systems, though competitors rank with such pages | Done: 5 integration pages |
+| 23 | P2 | Unknown `/integrations/<name>` addresses would return 200 with a "not found" screen (soft 404). Next.js does this when `cacheComponents` is on | Done: `proxy.ts` returns a real 404 |
+| 24 | P2 | Care plan copy didn't reflect the new approval workflow (practice-set doctor approval, manager approval of reviewer plans, tracked edits) | Done: /features and /ccm-care-plan |
+| 25 | P2 | RingCentral was described as available, but there's no RingCentral code yet | Done: marked "Coming soon" everywhere. Change `status` in `lib/integrations.ts` when it ships |
+
+### New pages
+
+| URL | Primary keywords (unverified) | Status shown |
+| --- | --- | --- |
+| `/integrations/eclinicalworks` | eClinicalWorks CCM integration, eCW chronic care management | Set up with your practice |
+| `/integrations/athenahealth` | athenahealth CCM integration, athenaOne chronic care management | Set up with your practice |
+| `/integrations/epic` | Epic CCM integration, Epic chronic care management | Set up with your practice |
+| `/integrations/twilio` | Twilio CCM calling, CCM patient outreach calls | Available now |
+| `/integrations/ringcentral` | RingCentral CCM, RingCentral chronic care management | Coming soon |
+
+All five come from `lib/integrations.ts`. Each page has its own intro, setup facts for that vendor, FAQ, breadcrumb, WebPage and FAQPage markup, and an Open Graph image. They're linked from the integrations hub, the homepage tile and a new footer column, and appear in the sitemap (15 URLs in total). Lighthouse mobile on `/integrations/eclinicalworks`: Performance 98, Accessibility 100, Best Practices 100, SEO 100, CLS 0.
+
+To add an integration later (for example NextGen or a clearinghouse), add one entry to `lib/integrations.ts`. The page, sitemap entry, hub card and footer link follow; the footer list is in `components/Footer.tsx`.
+
+### First 30 days: what moves rankings now
+
+The site is new, has no links from other sites yet, and competes with companies that have years of content and links. Nobody can promise first-page rankings in a month. What is realistic in 30 days: indexed pages, ranking for "Perfect CCM", and early positions for narrow searches such as "eClinicalWorks CCM integration" or "CCM consent requirements". The head term "chronic care management software" takes months and links.
+
+| Week | Action | Who |
+| --- | --- | --- |
+| 1 | Add the site to Google Search Console (Domain property, DNS TXT record). Submit `https://www.perfectccm.com/sitemap.xml` | You |
+| 1 | Use URL Inspection → "Request indexing" for `/`, `/features`, `/integrations`, `/ccm-billing` and the 5 integration pages | You |
+| 1 | Add the site to Bing Webmaster Tools (import from Search Console) | You |
+| 1 | Link to www.perfectccm.com from the app's sign-in page, LinkedIn company page and every staff email signature | You |
+| 2 | Create free profiles on Capterra, Software Advice, GetApp and G2 (category: chronic care management software), linking to the site | You |
+| 2 | Publish the APCM vs CCM guide (outlined in section 5) | Me, on your approval |
+| 3 | Ask 2–3 current practices for an honest review on G2 or Capterra | You |
+| 3 | Publish the CCM audit checklist (links to the audit pack feature) | Me, on your approval |
+| 4 | Review Search Console: queries with impressions but few clicks get title and description rewrites; pages "Discovered – not indexed" get more internal links | Me, with an export from you |
