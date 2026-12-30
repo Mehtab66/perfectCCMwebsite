@@ -18,7 +18,8 @@ const items = [
   { icon: "users", title: "Secure sessions", text: "Sign-in sessions use secure, HTTP-only cookies, and repeated failed sign-ins are slowed down to stop password guessing." },
   { icon: "plan", title: "Nothing is deleted", text: "Records are archived instead of deleted, and claims keep their full history, including corrections and voids." },
   { icon: "claim", title: "No surprise data sharing", text: "Claims are not sent to outside services automatically. Your team decides where each claim file goes." },
-  { icon: "spark", title: "AI is off until you turn it on", text: "An administrator decides whether AI help is used. Patient names, dates, phone numbers and IDs are removed from notes before they are sent." },
+  { icon: "spark", title: "AI help for notes is opt-in", text: "AI help for chart notes and care plans is off until an administrator turns it on. Patient names, dates, phone numbers and IDs are removed from that text before it is sent." },
+  { icon: "video", title: "Team call summaries are announced", text: "When AI is set up on the server, staff voice and video calls are recorded for an AI summary, with a banner shown to everyone on the call. Call audio isn't de-identified, and the audio itself isn't stored." },
   { icon: "audit", title: "AI use is audited", text: "Each AI request is logged with who made it and the feature used, and call summaries can only be read by the people on the call." },
 ];
 

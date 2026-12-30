@@ -42,7 +42,9 @@ export default async function IntegrationPage({ params }: Props) {
       <PageIntro
         crumbs={crumbs}
         title={item.h1}
-        actions={<><Link href="/demo" className="btn btn-primary">Request a demo</Link><Link href="/integrations" className="btn btn-ghost">All integrations</Link></>}
+        actions={item.status === "soon"
+          ? <><Link href={`/contact?topic=${item.slug}`} className="btn btn-primary">Ask for early access</Link><Link href="/integrations/twilio" className="btn btn-ghost">Use Twilio today</Link></>
+          : <><Link href={`/demo?integration=${item.slug}`} className="btn btn-primary">Request {/^[aeiou]/i.test(item.name) ? "an" : "a"} {item.name} demo</Link><Link href="/integrations" className="btn btn-ghost">All integrations</Link></>}
       >
         <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-leaf-line bg-white px-3 py-1 text-[13.5px] font-medium text-leaf-ink">
           <span className={`h-2 w-2 rounded-full ${item.status === "soon" ? "bg-[#b26a00]" : "bg-teal"}`} aria-hidden="true" />
@@ -69,6 +71,51 @@ export default async function IntegrationPage({ params }: Props) {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="flow-h" className="py-16 sm:py-20">
+        <div className="wrap grid gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="min-w-0">
+            <h2 id="flow-h" className="h2">What moves, and who controls it</h2>
+            <dl className="mt-8 divide-y divide-leaf-line rounded-[18px] border border-leaf-line bg-white">
+              {[["What", item.flow.what], ["Direction", item.flow.direction], ["Authorized by", item.flow.authorizes], ["Manual step", item.flow.manual]].map(([term, value]) => (
+                <div key={term} className="grid gap-1 px-5 py-4 sm:grid-cols-[150px_1fr] sm:gap-4">
+                  <dt className="text-[14px] font-semibold text-ink">{term}</dt>
+                  <dd className="text-[15.5px] leading-relaxed text-body">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="min-w-0">
+            <h2 className="h2">{item.example.title}</h2>
+            <ol className="mt-8 space-y-4">
+              {item.example.steps.map((step, index) => (
+                <li key={step} className="flex gap-4">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-teal-100 text-[14px] font-semibold text-teal-darker">{index + 1}</span>
+                  <span className="pt-1 text-[16px] leading-relaxed text-body">{step}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-5 text-[13px] text-body">Illustrative workflow; no real patient data.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="needs-h" className="bg-mist-50 py-16 sm:py-20">
+        <div className="wrap grid gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="min-w-0">
+            <h2 id="needs-h" className="h2">What you need</h2>
+            <div className="mt-8"><CheckList items={item.prerequisites} /></div>
+          </div>
+          <div className="min-w-0">
+            <h2 className="h2">Limitations</h2>
+            <ul className="mt-8 space-y-3">
+              {item.limitations.map((text) => (
+                <li key={text} className="card p-4 text-[15.5px] leading-relaxed text-body">{text}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 

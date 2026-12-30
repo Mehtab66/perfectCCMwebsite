@@ -5,7 +5,7 @@ import { JsonLd, breadcrumbs, faqPage, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "CCM Software for Practices and Care Teams",
   description:
-    "Chronic care management software for primary care, specialty practices and multi-provider groups, for every care team role, and for home health, palliative and skilled nursing partners.",
+    "CCM software for primary care, specialty practices and multi-provider groups, for every care team role, and for home health, palliative and SNF partners.",
   path: "/who-we-serve",
   keywords: ["CCM software for primary care", "care coordinator software", "CCM for specialty practices", "chronic care management for clinics"],
 });

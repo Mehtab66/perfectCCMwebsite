@@ -6,12 +6,12 @@ import { site } from "@/lib/site";
 
 export const metadata = {
   ...pageMetadata({
-    title: "Perfect CCM | CCM Software for Chronic Care Management",
+    title: "Chronic Care Management Software for Practices | Perfect CCM",
     description:
-      "Chronic care management software for medical practices: enrollment, care plans, CCM time tracking, billing review and Medicare claims, with EHR, phone and AI help built in.",
+      "Chronic care management software for medical practices: enrollment, care plans, CCM time tracking, billing review and Medicare claim files in one place.",
     path: "/",
   }),
-  title: { absolute: "Perfect CCM | CCM Software for Chronic Care Management" },
+  title: { absolute: "Chronic Care Management Software for Practices | Perfect CCM" },
 };
 
 const headline = ["Run your CCM program", "without the spreadsheets."];
@@ -55,7 +55,7 @@ const aiPoints = [
 
 const faqs = [
   { q: "What is chronic care management software?", a: "Chronic care management (CCM) software helps a medical practice run the monthly care management service Medicare pays for. It records patient consent, keeps a comprehensive care plan, tracks the clinical staff time spent each calendar month and turns that time into a claim with the right CPT codes." },
-  { q: "Does Perfect CCM integrate with eClinicalWorks (eCW) or my EHR?", a: "Perfect CCM connects to EHRs through a FHIR endpoint and sends each approved care plan to the physician's record. That covers eClinicalWorks (eCW), athenahealth, Epic and other FHIR-enabled systems. Tell us which EHR you use and we'll confirm the setup during your demo." },
+  { q: "Does Perfect CCM integrate with eClinicalWorks (eCW) or my EHR?", a: "Perfect CCM connects to EHRs through a FHIR endpoint and sends each approved care plan to the physician's record. Supported vendors are eClinicalWorks (eCW), athenahealth and Epic, each set up with your practice. For any other EHR, ask us to confirm your EHR and version." },
   { q: "Which phone systems does it work with?", a: "Patient calls go through Twilio today, with RingCentral coming soon, and each call's outcome and length are saved to the chart. Colleagues can also message, call and video call each other inside Perfect CCM. If your practice uses a different phone system, ask us about it." },
   { q: "Does Perfect CCM use AI?", a: "Yes, once an administrator turns it on. AI can tidy rough call notes into a chart note, summarize a patient's last 90 days and suggest goals for a draft care plan, with names and IDs removed before anything is sent. Team voice and video calls get a transcript and a short summary with action items, which only the people on the call can read." },
   { q: "Which CCM codes does Perfect CCM support?", a: "All six: 99490 and add-on 99439 for clinical staff time, 99491 and add-on 99437 for time the billing practitioner spends personally, and 99487 and add-on 99489 for complex CCM. Codes are suggested from the minutes, and a billing specialist approves every claim." },
@@ -99,7 +99,7 @@ export default function Home() {
             ))}
             <br className="hidden sm:block" />
             {headline[1].split(" ").map((word, index) => (
-              <span key={`b${index}`} className="word text-teal" style={{ animationDelay: `${0.3 + index * 0.07}s` }}>{word}&nbsp;</span>
+              <span key={`b${index}`} className="word text-teal-darker" style={{ animationDelay: `${0.3 + index * 0.07}s` }}>{word}&nbsp;</span>
             ))}
           </h1>
           <p className="anim-rise mx-auto mt-6 max-w-[56ch] text-[18px] leading-relaxed text-body sm:text-[19px]" style={{ animationDelay: ".5s" }}>
@@ -107,7 +107,7 @@ export default function Home() {
           </p>
           <div className="anim-rise mt-8 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: ".65s" }}>
             <Link href="/demo" className="btn btn-primary">Request a demo</Link>
-            <Link href="/features" className="btn btn-ghost">Take the product tour</Link>
+            <Link href="/product-tour" className="btn btn-ghost">Take the product tour</Link>
           </div>
         </div>
       </section>

@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { integrationPages } from "@/lib/integrations";
 
-const known = new Set(integrationPages.map((item) => item.slug));
+// The hub's own social images live at /integrations/opengraph-image and /integrations/twitter-image.
+const known = new Set([...integrationPages.map((item) => item.slug), "opengraph-image", "twitter-image"]);
 
 // Integration pages are generated from a fixed list. Any other /integrations/<name> address gets a real
 // 404 status (not a "page not found" screen with a 200), so search engines don't index empty pages.

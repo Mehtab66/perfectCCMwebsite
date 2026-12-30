@@ -6,7 +6,7 @@ import { integrationPages, statusLabel } from "@/lib/integrations";
 export const metadata = pageMetadata({
   title: "CCM Integrations: eClinicalWorks, athenahealth, Twilio",
   description:
-    "Connect Perfect CCM to eClinicalWorks, athenahealth and other FHIR EHRs, call patients through Twilio, and export CMS-1500 and 837P claims. RingCentral calling is coming soon.",
+    "Connect Perfect CCM to eClinicalWorks, athenahealth and Epic, call patients through Twilio, and export CMS-1500 and 837P claims. RingCentral calling is coming soon.",
   path: "/integrations",
   keywords: ["CCM software EHR integration", "eClinicalWorks CCM integration", "eCW chronic care management", "FHIR care plan", "Twilio patient calling", "RingCentral CCM", "athenahealth CCM integration", "837P clearinghouse upload"],
 });
@@ -36,7 +36,7 @@ export default function IntegrationsPage() {
         title="Integrations for your EHR, phone system, calendar and claims"
         actions={<><Link href="/demo" className="btn btn-primary">Ask about your systems</Link><Link href="/features" className="btn btn-ghost">See all features</Link></>}
       >
-        <p>Perfect CCM fits around the systems your practice already runs: eClinicalWorks, athenahealth and other FHIR-enabled EHRs, phone calling through Twilio (RingCentral coming soon), Google Calendar and Meet, and claim files your clearinghouse accepts.</p>
+        <p>Perfect CCM fits around the systems your practice already runs: eClinicalWorks, athenahealth and Epic, phone calling through Twilio (RingCentral coming soon), Google Calendar and Meet, and claim files your clearinghouse accepts.</p>
       </PageIntro>
 
       <section aria-labelledby="systems-h" className="pt-16 sm:pt-20">
@@ -78,7 +78,7 @@ export default function IntegrationsPage() {
                 </li>
               ))}
             </ol>
-            <p className="mt-8 text-[14px] text-muted">Works with FHIR-enabled EHRs, including eClinicalWorks (eCW), athenahealth and Epic.</p>
+            <p className="mt-8 text-[14px] text-body">Supported EHRs: eClinicalWorks (eCW), athenahealth and Epic. Using another EHR? <a href="/contact?topic=integration" className="link">Ask us to confirm your EHR and version</a>.</p>
           </div>
           <div className="rounded-[28px] bg-gradient-to-br from-sky-50 to-white p-4 sm:p-8"><Shot screen="time" /></div>
         </div>

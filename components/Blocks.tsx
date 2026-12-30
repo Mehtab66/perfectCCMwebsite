@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { guideDates, reviewer, team } from "@/lib/editorial";
 import { guides, site } from "@/lib/site";
+import { sources, sourcesChecked, type SourceId } from "@/lib/sources";
 
 // ---------- Small icons (line style, same family as the app's lucide icons) ----------
 
@@ -173,12 +175,12 @@ export function CptTable() {
 // ---------- Integrations ----------
 
 export const integrations = [
-  { icon: "ehr", name: "EHR: eClinicalWorks, athenahealth and more", text: "Approved care plans are sent to the physician's EHR over FHIR, so the chart in the practice's own record system stays current.", works: ["eClinicalWorks (eCW)", "athenahealth", "Epic", "Any FHIR-enabled EHR"] },
+  { icon: "ehr", name: "EHR: eClinicalWorks, athenahealth and more", text: "Approved care plans are sent to the physician's EHR over FHIR, so the chart in the practice's own record system stays current.", works: ["eClinicalWorks (eCW)", "athenahealth", "Epic", "Other EHRs: ask us to confirm"] },
   { icon: "phone", name: "Phone: Twilio, RingCentral coming soon", text: "Call patients from their chart. The call, its outcome and its length are saved to the record. Phone time is kept apart from qualifying CCM time.", works: ["Twilio Voice", "RingCentral (coming soon)", "Another phone system? Ask us"] },
   { icon: "video", name: "Video calls with AI summaries", text: "Voice and video calls between colleagues, up to 6 people, with screen sharing. Afterwards AI writes a summary with decisions and action items.", works: ["Up to 6 on video", "Screen sharing", "AI transcript and summary"] },
   { icon: "spark", name: "AI help for notes and care plans", text: "Tidy rough call notes into a chart note, summarize a patient's last 90 days and get goal ideas for a draft care plan. Names and IDs are removed first.", works: ["Tidy notes", "Chart summary", "Care plan goals"] },
   { icon: "calendar", name: "Google Calendar and Meet", text: "Each person connects their Google account. Team meetings are created on their calendar with a Meet link and the invites sent from Google.", works: ["Google Calendar", "Google Meet", "Google Workspace or Gmail"] },
-  { icon: "claim", name: "Claims: CMS-1500 and 837P", text: "Every approved month produces a CMS-1500 PDF and an ANSI X12 837P file, ready to upload to your clearinghouse or payer portal.", works: ["CMS-1500 (02/12)", "837P 005010X222A1", "Secondary claims"] },
+  { icon: "claim", name: "Claims: CMS-1500 and 837P", text: "Perfect CCM prepares a CMS-1500 PDF and an ANSI X12 837P file for every approved month. Your team submits them through your clearinghouse or payer portal.", works: ["CMS-1500 (02/12)", "837P 005010X222A1", "Secondary claims"] },
   { icon: "search", name: "ICD-10-CM code search", text: "Search diagnosis codes by name or code while building the care plan and claim. Only the search words leave Perfect CCM, never patient data.", works: ["NLM Clinical Tables", "Yearly CMS code updates"] },
   { icon: "chat", name: "Messages and alerts", text: "Message a colleague from any screen. Calls and messages reach them on phone or desktop, even when the app is in the background.", works: ["Works in the browser", "Phone and desktop alerts"] },
   { icon: "report", name: "Reports: PDF and Excel", text: "19 ready-made reports on enrollment, minutes, billing and denials. Save favourites and download any report as a PDF or Excel file.", works: ["19 reports", "PDF", "Excel (XLSX)"] },
@@ -218,7 +220,7 @@ export function Toc({ items }: { items: { id: string; label: string }[] }) {
       </ol>
       <div className="mt-4 rounded-xl border border-leaf-line bg-white p-4">
         <p className="text-[15px] font-semibold text-ink">See it in Perfect CCM</p>
-        <p className="mt-1 text-[14px] text-body">A 30-minute walkthrough with your own workflow.</p>
+        <p className="mt-1 text-[14px] text-body">A 30-minute walkthrough of your workflow with a sample patient.</p>
         <Link href="/demo" className="btn btn-primary btn-sm mt-3 w-full">Request a demo</Link>
       </div>
     </nav>
@@ -227,7 +229,7 @@ export function Toc({ items }: { items: { id: string; label: string }[] }) {
 
 // ---------- CTA and FAQ ----------
 
-export function CtaBand({ title = "See Perfect CCM with your own patients and workflow", text = "In a 30-minute call we enroll a sample patient, log time, review the month and build the claim." }: { title?: string; text?: string }) {
+export function CtaBand({ title = "See your practice's workflow with a sample patient", text = "In a 30-minute call we enroll a sample patient, log time, review the month and build the claim." }: { title?: string; text?: string }) {
   return (
     <section className="pb-20 pt-4 sm:pb-24">
       <div className="wrap">
@@ -248,6 +250,41 @@ export function CtaBand({ title = "See Perfect CCM with your own patients and wo
         </div>
       </div>
     </section>
+  );
+}
+
+function longDate(iso: string) {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+}
+
+// Byline for a guide: who wrote it, when it was published and when it was last checked against CMS.
+export function ArticleMeta({ path }: { path: string }) {
+  const dates = guideDates[path];
+  if (!dates) return null;
+  return (
+    <p className="not-prose mb-8 flex flex-wrap gap-x-5 gap-y-1 border-b border-line pb-5 text-[14px] text-body">
+      <span>By <span className="font-semibold text-ink">{team.name}</span></span>
+      {reviewer ? (
+        <span>Reviewed by {reviewer.bioPath ? <Link href={reviewer.bioPath} className="link">{reviewer.name}</Link> : <span className="font-semibold text-ink">{reviewer.name}</span>}{reviewer.credentials ? `, ${reviewer.credentials}` : ""}</span>
+      ) : null}
+      <span>Published <time dateTime={dates.published}>{longDate(dates.published)}</time></span>
+      <span>Last checked against CMS guidance <time dateTime={dates.checked}>{longDate(dates.checked)}</time></span>
+    </p>
+  );
+}
+
+// The sources section at the end of a guide, from the shared list in lib/sources.ts.
+export function Sources({ ids, note }: { ids: SourceId[]; note?: string }) {
+  return (
+    <>
+      <h2 id="sources">Sources</h2>
+      <ul className="text-[15px]">
+        {ids.map((id) => (
+          <li key={id}>{sources[id].publisher}, <a href={sources[id].url} rel="noopener">{sources[id].title}</a></li>
+        ))}
+      </ul>
+      <p className="text-[15px]">Links checked {longDate(sourcesChecked)}. {note ?? "This guide summarizes Medicare guidance and isn't legal or billing advice. Check current CMS rules and your Medicare Administrative Contractor before you bill."}</p>
+    </>
   );
 }
 
@@ -279,7 +316,7 @@ export function Faq({ items, id = "faq", title = "Questions practices ask" }: { 
     <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-24 py-20 sm:py-24">
       <div className="wrap max-w-[900px]">
         <h2 id={`${id}-h`} className="h2 text-center">{title}</h2>
-        <p className="mt-4 text-center text-[16.5px] text-body">Something else? <Link href="/demo" className="link">Ask us directly</Link></p>
+        <p className="mt-4 text-center text-[16.5px] text-body">Another question? <Link href="/contact" className="link">Send us a short message</Link> or email <a href={`mailto:${site.email}`} className="link">{site.email}</a>.</p>
         <div className="mt-10 space-y-3">
           {items.map((item) => (
             <details key={item.q} className="group card px-6 open:border-teal-200">

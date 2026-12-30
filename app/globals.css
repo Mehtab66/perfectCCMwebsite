@@ -42,7 +42,7 @@
   --color-sun-700: #b26a00;
   --color-plum-50: #f3f0fa;
   --color-plum-600: #6a4bb0;
-  --color-danger: #d1495b;
+  --color-danger: #b42318;
 
   /* Inter, the font the app's screens use, with the app's Plus Jakarta Sans as fallback. */
   --font-sans: var(--font-inter), var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
@@ -127,6 +127,8 @@ body { background: #fff; color: var(--color-ink); font-family: var(--font-sans);
    One entrance for the hero, a slow glow, a logo marquee, and sections that rise into view as you scroll.
    Scroll reveals use CSS scroll timelines, so content is always in the HTML and visible where they are unsupported. */
 @keyframes rise-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+/* Scroll reveals move content but never fade it, so text is always fully readable. */
+@keyframes reveal-up { from { transform: translateY(24px); } to { transform: none; } }
 @keyframes stage-in { from { opacity: 0; transform: perspective(2000px) translateY(90px) rotateX(14deg) scale(.96); } to { opacity: 1; transform: perspective(2000px) none; } }
 @keyframes glow { 0%, 100% { opacity: .75; transform: translateX(-50%) scale(1); } 50% { opacity: 1; transform: translateX(-50%) scale(1.08); } }
 @keyframes marquee { to { transform: translateX(-50%); } }
@@ -141,7 +143,7 @@ body { background: #fff; color: var(--color-ink); font-family: var(--font-sans);
 .marquee:hover { animation-play-state: paused; }
 
 @supports (animation-timeline: view()) {
-  .reveal { animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+  .reveal { animation: reveal-up linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
   .reveal-fill { transform-origin: left; animation: fill-x linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
   .parallax-shot { animation: shot-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
   @keyframes shot-settle { from { transform: perspective(1800px) rotateX(10deg) translateY(40px) scale(.96); opacity: .3; } to { transform: none; opacity: 1; } }

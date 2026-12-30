@@ -4,9 +4,10 @@ export const site = {
   // The public address of this website. Set NEXT_PUBLIC_SITE_URL on the server, or change the fallback.
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.perfectccm.com").replace(/\/$/, ""),
   // Where "Sign in" goes: the Perfect CCM app itself.
-  appUrl: process.env.NEXT_PUBLIC_APP_URL || "https://app.perfectccm.com",
+  // Confirmed by the product owner on 31 Dec 2026. Change NEXT_PUBLIC_APP_URL in Vercel when a public domain is ready.
+  appUrl: process.env.NEXT_PUBLIC_APP_URL || "https://projects-vm.tail8a29d8.ts.net/sign-in",
   // Where demo requests are emailed.
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@perfectccm.com",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "support@perfectccm.com",
   tagline: "Chronic care management software",
   description:
     "Perfect CCM is chronic care management software for medical practices: patient enrollment and consent, care plans, CCM time tracking, monthly billing review and CMS-1500 and 837P claims for CPT 99490, 99439, 99491, 99437, 99487 and 99489, with EHR (FHIR), phone and calendar integrations.",
@@ -41,20 +42,25 @@ export const indexable =
 // Every public, indexable page: the sitemap is built from this list, so add new pages here.
 // "updated" is the date the page's content last changed in a meaningful way.
 export const pages = [
-  { path: "/", updated: "2026-12-24", priority: 1 },
+  { path: "/", updated: "2026-12-31", priority: 1 },
   { path: "/features", updated: "2026-12-24", priority: 0.9 },
-  { path: "/integrations", updated: "2026-12-24", priority: 0.8 },
-  { path: "/ccm-billing", updated: "2026-12-24", priority: 0.9 },
-  { path: "/what-is-chronic-care-management", updated: "2026-12-24", priority: 0.8 },
+  { path: "/integrations", updated: "2026-12-31", priority: 0.8 },
+  { path: "/ccm-billing", updated: "2026-12-31", priority: 0.9 },
+  { path: "/what-is-chronic-care-management", updated: "2026-12-31", priority: 0.8 },
   { path: "/ccm-guides", updated: "2026-12-24", priority: 0.8 },
-  { path: "/ccm-chronic-conditions", updated: "2026-12-24", priority: 0.7 },
-  { path: "/apcm-vs-ccm", updated: "2026-12-24", priority: 0.7 },
-  { path: "/ccm-audit-checklist", updated: "2026-12-24", priority: 0.7 },
-  { path: "/ccm-patient-consent", updated: "2026-12-24", priority: 0.7 },
-  { path: "/ccm-care-plan", updated: "2026-12-24", priority: 0.7 },
+  { path: "/ccm-chronic-conditions", updated: "2026-12-31", priority: 0.7 },
+  { path: "/apcm-vs-ccm", updated: "2026-12-31", priority: 0.7 },
+  { path: "/ccm-audit-checklist", updated: "2026-12-31", priority: 0.7 },
+  { path: "/ccm-patient-consent", updated: "2026-12-31", priority: 0.7 },
+  { path: "/ccm-care-plan", updated: "2026-12-31", priority: 0.7 },
   { path: "/who-we-serve", updated: "2026-12-24", priority: 0.7 },
   { path: "/security", updated: "2026-12-22", priority: 0.6 },
-  { path: "/demo", updated: "2026-12-13", priority: 0.7 },
+  { path: "/demo", updated: "2026-12-31", priority: 0.7 },
+  { path: "/product-tour", updated: "2026-12-31", priority: 0.7 },
+  { path: "/ccm-revenue-calculator", updated: "2026-12-31", priority: 0.7 },
+  { path: "/pricing", updated: "2026-12-31", priority: 0.6 },
+  { path: "/contact", updated: "2026-12-31", priority: 0.5 },
+  { path: "/privacy", updated: "2026-12-31", priority: 0.3 },
 ] as const;
 
 // The CCM guides, in reading order. The guides hub, the CCM pillar page and related-guide links use this list.

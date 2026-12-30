@@ -51,7 +51,7 @@ const groups = [
       { icon: "users", title: "Secondary insurance", text: "When Medicare has paid, bill the patient's secondary insurance in one step with the primary payment already on the claim." },
       { icon: "report", title: "APCM and transitional care", text: "Bill a patient's month as CCM by time or as advanced primary care management (G0556 to G0558), and review transitional care months alongside them." },
       { icon: "audit", title: "Audit pack", text: "Download one PDF for a billed patient-month with the consent, care plan, time, calls, notes, codes, claim and audit trail behind it." },
-      { icon: "dollar", title: "Revenue finder", text: "Upload a patient list to see how many patients qualify for care management and what it is worth. The file is read in the browser and never uploaded." },
+      { icon: "dollar", title: "Revenue finder", text: "Choose a patient list file on your device to see how many patients qualify for care management and what it could be worth. The file is processed in your browser and isn't sent to Perfect CCM." },
       { icon: "audit", title: "Corrections and voids", text: "Send a corrected or voided claim with the payer's claim number, keeping the original and its history." },
     ],
   },
@@ -99,7 +99,9 @@ export default function FeaturesPage() {
         <p>Perfect CCM covers the full CCM cycle: enrolling patients, coordinating care, logging qualifying time and billing the month. Here is what each part does.</p>
       </PageIntro>
       <nav aria-label="On this page" className="sticky top-[68px] z-30 border-b border-line bg-white/95 backdrop-blur">
-        <ul className="wrap flex gap-2 overflow-x-auto py-2.5">
+        {/* On small screens the sections continue sideways; the fade on the right shows there is more. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-white to-transparent lg:hidden" />
+        <ul className="wrap flex gap-2 overflow-x-auto py-2.5 pr-12 lg:pr-0">
           {groups.map((group) => (
             <li key={group.id}>
               <a href={`#${group.id}`} className="block whitespace-nowrap rounded-full px-4 py-2 text-[15px] font-semibold text-body hover:bg-teal-50 hover:text-teal-darker">{group.title}</a>
