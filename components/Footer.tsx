@@ -6,7 +6,7 @@ const groups = [
   { title: "Product", links: [["/features", "Features"], ["/integrations", "Integrations"], ["/features#time", "CCM time tracking"], ["/features#billing", "Billing and claims"], ["/security", "Security and access"]] },
   { title: "Guides", links: [["/ccm-guides", "All CCM guides"], ["/what-is-chronic-care-management", "What is CCM?"], ["/ccm-chronic-conditions", "Qualifying chronic conditions"], ["/ccm-billing", "CCM billing and CPT codes"], ["/apcm-vs-ccm", "APCM vs CCM"], ["/ccm-audit-checklist", "CCM audit checklist"]] },
   { title: "Integrations", links: [["/integrations/eclinicalworks", "eClinicalWorks"], ["/integrations/athenahealth", "athenahealth"], ["/integrations/epic", "Epic"], ["/integrations/twilio", "Twilio"], ["/integrations/ringcentral", "RingCentral"]] },
-  { title: "Company", links: [["/product-tour", "Product tour"], ["/pricing", "Pricing"], ["/contact", "Contact"], ["/demo", "Request a demo"], ["/privacy", "Privacy notice"], [site.appUrl, "Sign in"]] },
+  { title: "Company", links: [["/about", "About"], ["/product-tour", "Product tour"], ["/pricing", "Pricing"], ["/contact", "Contact"], ["/demo", "Request a demo"], ["/privacy", "Privacy notice"], ["/terms", "Terms of use"], [site.appUrl, "Sign in"]] },
 ];
 
 export function Footer() {

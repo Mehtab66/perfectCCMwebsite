@@ -156,3 +156,24 @@ Not tested here (needs staging with real settings): a successful delivery to sup
   - `python3 crawl.py http://localhost:3000` for metadata, schema and links.
 - The scripts were used from the test workspace; ask for them to be added to the repo if wanted.
 - Lighthouse: `npx lighthouse <url> --form-factor=mobile`.
+
+---
+
+## Addendum (31 December 2026, night)
+
+| Change | Detail | Files |
+| --- | --- | --- |
+| 2027 Medicare update | Researched the CY 2027 PFS final rule (CMS-1848-F, effective 1 January 2027). CMS left CCM, PCM and APCM rules unchanged; payment falls mainly with the conversion factor ($33.4009 → $32.6286 for non-qualifying APM participants, $32.9548 for qualifying participants); G0568 and G0569 were revalued higher | `lib/medicare.ts` (new, single source), `app/ccm-billing/page.tsx`, `app/apcm-vs-ccm/page.tsx` |
+| 2027 payment table | Billing guide: new "What Medicare pays in 2027" section with 2026 and estimated 2027 national averages (office) for 99490, 99439, 99491, 99437, 99487, 99489; APCM guide: 2027 column for G0556–G0558; new FAQ "Did the CCM billing rules change for 2027?" (also in FAQPage JSON-LD) | same |
+| Calculator | Defaults now estimated 2027 amounts (99490 $63.63, 99439 $49.60) read from `lib/medicare.ts` | `components/RevenueCalculator.tsx`, `app/ccm-revenue-calculator/page.tsx` |
+| New sources | CMS CY 2027 PFS final rule fact sheet; Federal Register final rule (91 FR 70992) | `lib/sources.ts` |
+| Integration status | eClinicalWorks, athenahealth, Epic and RingCentral now "In progress" everywhere: status badges, titles, descriptions, intros, homepage tile and FAQ, integrations hub, features, care plan guide; early-access button on each. Twilio stays "Available now". Statuses reduced to `live` and `progress` | `lib/integrations.ts`, `app/integrations/[slug]/page.tsx`, `app/integrations/page.tsx`, `app/page.tsx`, `app/features/page.tsx`, `app/ccm-care-plan/page.tsx`, `components/Blocks.tsx` |
+| About page | `/about`: what Perfect CCM does, why it was built, how we work (CMS-sourced guides, no patient data on the website, honest feature status), contact. No invented people, location, dates or customers | `app/about/*` |
+| Terms page | `/terms`: website terms of use only (use of the site, guides aren't advice, calculator and downloads, forms, product information, trademarks, links, no warranty, changes, contact). No jurisdiction stated because none was supplied | `app/terms/*` |
+| Footer and sitemap | About and Terms linked in the footer; sitemap now 26 URLs | `components/Footer.tsx`, `lib/site.ts` |
+
+2027 amounts are estimates calculated from the final rule's relative value units × conversion factor (geographic factors 1), as published in secondary summaries; CMS posts official 2027 amounts in the Physician Fee Schedule Look-Up Tool. Replace the numbers in `lib/medicare.ts` if they differ, and every page and the calculator follow.
+
+Regression after these changes: 28 URLs × 8 widths = 224 checks, 0 issues. Crawl: 26 sitemap URLs, unique titles, valid JSON-LD, every Open Graph image 200. Lighthouse mobile: `/ccm-billing` 94/100/100/100, `/about` 95/100/100/100, `/terms` 96/100/100/100, `/integrations/epic` 98/100/100/100 (Performance/Accessibility/Best Practices/SEO), CLS 0.
+
+Pending: legal review of `/terms` and `/privacy` (add governing law and company legal name when known); billing reviewer sign-off on the 2027 amounts and the corrections.

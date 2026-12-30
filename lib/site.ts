@@ -43,7 +43,7 @@ export const indexable =
 // "updated" is the date the page's content last changed in a meaningful way.
 export const pages = [
   { path: "/", updated: "2026-12-31", priority: 1 },
-  { path: "/features", updated: "2026-12-24", priority: 0.9 },
+  { path: "/features", updated: "2026-12-31", priority: 0.9 },
   { path: "/integrations", updated: "2026-12-31", priority: 0.8 },
   { path: "/ccm-billing", updated: "2026-12-31", priority: 0.9 },
   { path: "/what-is-chronic-care-management", updated: "2026-12-31", priority: 0.8 },
@@ -60,7 +60,9 @@ export const pages = [
   { path: "/ccm-revenue-calculator", updated: "2026-12-31", priority: 0.7 },
   { path: "/pricing", updated: "2026-12-31", priority: 0.6 },
   { path: "/contact", updated: "2026-12-31", priority: 0.5 },
+  { path: "/about", updated: "2026-12-31", priority: 0.5 },
   { path: "/privacy", updated: "2026-12-31", priority: 0.3 },
+  { path: "/terms", updated: "2026-12-31", priority: 0.3 },
 ] as const;
 
 // The CCM guides, in reading order. The guides hub, the CCM pillar page and related-guide links use this list.
