@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/lib/seo";
+import { Analytics } from "@vercel/analytics/next";
 import { indexable, site } from "@/lib/site";
 
 // Inter: the font the app's screens use. Served from this site, no request to Google.
@@ -97,6 +98,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <main id="main" className="flex-1">{children}</main>
         <Footer />
+              {/* Turn on Web Analytics in Vercel first, then set NEXT_PUBLIC_ANALYTICS=on; otherwise the script would 404. */}
+        {process.env.NEXT_PUBLIC_ANALYTICS === "on" ? <Analytics /> : null}
       </body>
     </html>
   );

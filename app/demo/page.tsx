@@ -1,5 +1,6 @@
 import { PageIntro } from "@/components/Blocks";
-import { DemoForm } from "@/components/DemoForm";
+import Link from "next/link";
+import { EnquiryForm } from "@/components/EnquiryForm";
 import { JsonLd, breadcrumbs, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -25,12 +26,12 @@ export default function DemoPage() {
     <>
       <JsonLd data={breadcrumbs(crumbs)} />
       <PageIntro crumbs={crumbs} title="Request a demo">
-        <p>Tell us a little about your practice and we&apos;ll set up a 30-minute walkthrough of Perfect CCM. We reply within one business day.</p>
+        <p>Tell us a little about your practice and we&apos;ll set up a 30-minute walkthrough of your workflow with a sample patient.</p>
       </PageIntro>
       <section className="py-14 sm:py-16">
         <div className="wrap grid gap-14 lg:grid-cols-[1.6fr_1fr] lg:gap-20">
-          <DemoForm email={site.email} />
-          <aside>
+          <div className="min-w-0"><EnquiryForm kind="demo" email={site.email} /></div>
+          <aside className="min-w-0">
             <h2 className="h3">In the walkthrough</h2>
             <ol className="mt-4 border-t border-line-strong">
               {covers.map((item, index) => (
@@ -41,7 +42,9 @@ export default function DemoPage() {
               ))}
             </ol>
             <h2 className="h3 mt-10">Prefer email?</h2>
-            <p className="mt-2 text-[16px] text-body">Write to <a href={`mailto:${site.email}`} className="link">{site.email}</a></p>
+            <p className="mt-2 text-[16px] text-body">Write to <a href={`mailto:${site.email}`} className="link">{site.email}</a>. Please don&apos;t include patient information.</p>
+            <h2 className="h3 mt-10">Just a quick question?</h2>
+            <p className="mt-2 text-[16px] text-body"><Link href="/contact" className="link">Send a short message</Link> instead.</p>
           </aside>
         </div>
       </section>
