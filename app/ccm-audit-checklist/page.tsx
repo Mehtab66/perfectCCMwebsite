@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { CtaBand, Faq, GuideLinks, PageIntro, Toc } from "@/components/Blocks";
+import { ArticleMeta, CtaBand, Faq, GuideLinks, PageIntro, Sources, Toc } from "@/components/Blocks";
 import { JsonLd, articleSchema, breadcrumbs, faqPage, pageMetadata } from "@/lib/seo";
 
 const path = "/ccm-audit-checklist";
 const title = "CCM Audit Checklist: Documentation Medicare Expects";
 const description =
-  "A month-by-month chronic care management (CCM) audit checklist: eligibility, consent, initiating visit, care plan, time records, codes and claims, based on CMS requirements.";
+  "A chronic care management (CCM) audit checklist for each billed month: eligibility, consent, initiating visit, care plan, time records, codes and claims.";
 
 export const metadata = pageMetadata({
   title,
@@ -25,7 +25,7 @@ const sections: { id: string; heading: string; items: string[] }[] = [
     "Two or more qualifying chronic conditions are documented on the problem list.",
     "Consent is recorded: what was explained (availability, cost-sharing, one practitioner per month, right to stop), the answer, the date and who obtained it.",
     "An initiating visit happened before CCM began, if the patient is new or wasn't seen in the past year.",
-    "A comprehensive, electronic care plan exists, and a copy was given to the patient or caregiver.",
+    "A comprehensive, electronic care plan exists, a copy was given to the patient or caregiver, and the plan is available to the care team inside and outside the practice.",
     "Problems, medications and allergies are recorded in a certified EHR.",
   ] },
   { id: "month", heading: "Every billed month", items: [
@@ -33,7 +33,7 @@ const sections: { id: string; heading: string; items: string[] }[] = [
     "The minutes reach the threshold for the code billed (20 for 99490, 30 for 99491, 60 for 99487).",
     "Only the billing practitioner's own time is counted for 99491 and 99437.",
     "Time isn't counted twice, including toward another billed service the same month.",
-    "For complex CCM, the record shows moderate or high complexity decision making and a care plan established or substantially revised that month.",
+    "For complex CCM, the record shows moderate or high complexity decision making and at least 60 minutes, with the care plan established, implemented, revised or monitored.",
     "The care plan was reviewed or updated when the patient's condition, goals or medications changed.",
     "Follow-up after any emergency visit or hospital discharge is documented.",
   ] },
@@ -55,7 +55,7 @@ const sections: { id: string; heading: string; items: string[] }[] = [
 const faqs = [
   { q: "What do auditors ask for in a CCM audit?", a: "Usually the consent record, the care plan, the time log for the billed month and proof the patient had two or more qualifying conditions. Being able to produce all of it for one patient-month quickly matters." },
   { q: "How long should CCM records be kept?", a: "Follow your state's medical record retention rules and Medicare's requirements for your organization, which are often several years. Your compliance lead can confirm the period that applies to you." },
-  { q: "What is the most common CCM documentation problem?", a: "Time entries without enough detail: a number of minutes with no date, person or activity. Each entry should show what was done." },
+  { q: "What should each time entry show?", a: "The date, who did the work, what was done and how many minutes it took. A number of minutes without the activity is hard to defend." },
   { q: "Should we audit ourselves?", a: "Yes. Reviewing a sample of billed patient-months each quarter, using a checklist like this one, catches problems before a payer does." },
 ];
 
@@ -71,8 +71,9 @@ export default function AuditChecklistPage() {
 
       <article className="py-16">
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_300px] lg:gap-16">
-          <div className="prose-ccm max-w-3xl">
-            <p>A CCM audit looks at one patient and one month at a time. If the consent, care plan, time log and claim for that month tell the same story, the audit is short. The checklist below is grouped the same way.</p>
+          <div className="prose-ccm min-w-0 max-w-3xl">
+            <ArticleMeta path="/ccm-audit-checklist" />
+            <p>A CCM audit looks at one patient and one month at a time. <a href="/resources/ccm-audit-checklist.pdf">Download the printable checklist (PDF)</a>. If the consent, care plan, time log and claim for that month tell the same story, the audit is short. The checklist below is grouped the same way.</p>
             {sections.map((section) => (
               <div key={section.id}>
                 <h2 id={section.id}>{section.heading}</h2>
@@ -88,10 +89,9 @@ export default function AuditChecklistPage() {
             ))}
 
             <h2 id="perfect-ccm">The audit pack in Perfect CCM</h2>
-            <p>For any billed patient-month, Perfect CCM produces an audit pack: one PDF with the consent, enrollment, care plan, time entries, calls, notes, codes, claim and audit trail behind that month. Billing review also lists what is missing (consent, care plan or time) before a month can be billed. See <Link href="/features#billing">billing and audit features</Link>, or read the guides on <Link href="/ccm-patient-consent">consent</Link> and <Link href="/ccm-care-plan">care plans</Link>.</p>
+            <p>For any billed patient-month, Perfect CCM produces an audit pack: one PDF with the consent, enrollment, care plan, time entries, calls, notes, codes, claim and audit trail behind that month. Billing review also lists what is missing (consent, care plan or time) before a month can be billed. See <Link href="/features#billing">billing review and the audit pack</Link>, or read the guides on <Link href="/ccm-patient-consent">consent</Link> and <Link href="/ccm-care-plan">care plans</Link>.</p>
 
-            <h2 id="sources">Sources</h2>
-            <p className="text-[15px]">CMS, <a href="https://www.cms.gov/outreach-and-education/medicare-learning-network-mln/mlnproducts/downloads/chroniccaremanagement.pdf" rel="noopener">Chronic Care Management Services, MLN909188</a> (June 2025 edition). This checklist isn&apos;t legal or billing advice; confirm current rules with CMS, your Medicare Administrative Contractor and your compliance lead.</p>
+            <Sources ids={["cmsCcm", "cmsComplexChange", "cmsFeeLookup"]} />
           </div>
           <aside className="hidden lg:block">
             <Toc items={[

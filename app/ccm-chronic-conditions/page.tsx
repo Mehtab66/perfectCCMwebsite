@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { CtaBand, Faq, GuideLinks, PageIntro, Toc } from "@/components/Blocks";
+import { ArticleMeta, CtaBand, Faq, GuideLinks, PageIntro, Sources, Toc } from "@/components/Blocks";
 import { JsonLd, articleSchema, breadcrumbs, faqPage, pageMetadata } from "@/lib/seo";
 
 const path = "/ccm-chronic-conditions";
 const title = "Chronic Conditions That Qualify for CCM (With ICD-10)";
 const description =
-  "Which chronic conditions qualify a patient for Medicare chronic care management (CCM): the CMS rule, common qualifying diseases with ICD-10 codes, and how to count conditions.";
+  "Which chronic conditions qualify for Medicare chronic care management (CCM): the CMS rule, common qualifying diseases with ICD-10 codes and how to count them.";
 
 export const metadata = pageMetadata({
   title,
@@ -52,21 +52,22 @@ export default function ConditionsPage() {
 
       <article className="py-16">
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_300px] lg:gap-16">
-          <div className="prose-ccm max-w-3xl">
+          <div className="prose-ccm min-w-0 max-w-3xl">
+            <ArticleMeta path="/ccm-chronic-conditions" />
             <h2 id="rule">The Medicare rule</h2>
             <p>A patient qualifies for CCM when they have <strong>two or more chronic conditions</strong> that are:</p>
             <ul>
               <li>expected to last at least 12 months, or until the patient&apos;s death, and</li>
               <li>place the patient at significant risk of death, acute exacerbation or decompensation, or functional decline.</li>
             </ul>
-            <p>Complex CCM (CPT 99487) adds two more conditions: moderate or high complexity medical decision making, and a care plan established or substantially revised that month. See the <Link href="/ccm-billing">CCM billing guide</Link> for every code.</p>
+            <p>Complex CCM (CPT 99487) also needs moderate or high complexity medical decision making and at least 60 minutes of clinical staff time in the month. See the <Link href="/ccm-billing#ccm-codes">CCM code table</Link> for every code.</p>
 
             <h2 id="list">Common qualifying chronic conditions</h2>
             <p>CMS doesn&apos;t keep an official list. These are conditions that commonly meet the criteria, with their ICD-10-CM categories. Whether a condition qualifies depends on the patient, and the record must support it.</p>
             {groups.map((group) => (
               <div key={group.system}>
                 <h3>{group.system}</h3>
-                <div className="not-prose my-4 overflow-x-auto rounded-[14px] border border-leaf-line bg-white">
+                <div tabIndex={0} role="region" aria-label={`${group.system}: conditions and ICD-10-CM codes`} className="not-prose my-4 overflow-x-auto rounded-[14px] border border-leaf-line bg-white">
                   <table className="w-full min-w-[420px] text-left text-[15px]">
                     <thead className="bg-leaf text-[13.5px] font-semibold text-leaf-ink">
                       <tr><th scope="col" className="px-5 py-2.5">Condition</th><th scope="col" className="px-5 py-2.5">ICD-10-CM</th></tr>
@@ -90,11 +91,10 @@ export default function ConditionsPage() {
             </ul>
 
             <h2 id="find">Finding eligible patients in your practice</h2>
-            <p>Most practices already have hundreds of eligible patients. A report of Medicare patients with two or more of the conditions above, seen in the past year, is a good start. Then confirm eligibility, record <Link href="/ccm-patient-consent">consent</Link> and schedule the initiating visit where needed.</p>
-            <p>Perfect CCM&apos;s Revenue finder reads a patient list export with diagnosis codes, groups the codes into chronic conditions like the list above and estimates how many patients qualify for care management. The file is read in the browser and never uploaded. See <Link href="/features#billing">Perfect CCM&apos;s features</Link>.</p>
+            <p>A report of Medicare patients with two or more of the conditions above, seen in the past year, is a good way to find candidates. Then confirm eligibility, record <Link href="/ccm-patient-consent">consent</Link> and schedule the initiating visit where needed.</p>
+            <p>Perfect CCM&apos;s Revenue finder reads a patient list export with diagnosis codes, groups the codes into chronic conditions like the list above and estimates how many patients qualify for care management. You choose a file on your device and it is processed in your browser; it isn&apos;t sent to Perfect CCM. Or try the <Link href="/ccm-revenue-calculator">CCM revenue calculator</Link> with your own assumptions.</p>
 
-            <h2 id="sources">Sources</h2>
-            <p className="text-[15px]">CMS, <a href="https://www.cms.gov/outreach-and-education/medicare-learning-network-mln/mlnproducts/downloads/chroniccaremanagement.pdf" rel="noopener">Chronic Care Management Services, MLN909188</a> (June 2025 edition). ICD-10-CM categories are examples for orientation, not coding advice; code to the highest specificity the record supports.</p>
+            <Sources ids={["cmsCcm", "cmsApcm"]} note="ICD-10-CM categories are examples for orientation, not coding advice; code to the highest specificity the record supports. This guide isn't billing advice." />
           </div>
           <aside className="hidden lg:block">
             <Toc items={[

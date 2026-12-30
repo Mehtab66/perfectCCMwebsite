@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CtaBand, Faq, GuideLinks, PageIntro, Toc } from "@/components/Blocks";
+import { ArticleMeta, CtaBand, Faq, GuideLinks, PageIntro, Sources, Toc } from "@/components/Blocks";
 import { JsonLd, articleSchema, breadcrumbs, faqPage, pageMetadata } from "@/lib/seo";
 
 const title = "What Is CCM? Chronic Care Management Explained";
@@ -36,7 +36,8 @@ export default function GuidePage() {
 
       <article className="py-16">
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_300px] lg:gap-16">
-          <div className="prose-ccm max-w-3xl">
+          <div className="prose-ccm min-w-0 max-w-3xl">
+            <ArticleMeta path="/what-is-chronic-care-management" />
           <p>Most of the work that keeps a chronically ill patient stable happens between appointments: checking that medications are being taken, following up after a hospital stay, adjusting the plan when symptoms change. Since 2015, Medicare has paid practices for that work through the chronic care management codes.</p>
 
           <h2 id="eligible">Which patients qualify for CCM</h2>
@@ -67,6 +68,7 @@ export default function GuidePage() {
             <li>Agree on a month-end routine to review minutes and send claims.</li>
           </ul>
           <p>Perfect CCM gives you each of those pieces in one place. <Link href="/features">See how it works</Link>.</p>
+            <Sources ids={["cmsCcm", "cmsApcm"]} />
           </div>
           <aside className="hidden lg:block">
             <Toc items={[{ id: "eligible", label: "Which patients qualify for CCM" }, { id: "provide", label: "What a practice must provide" }, { id: "billing", label: "How CCM is billed" }, { id: "why", label: "Why practices run CCM programs" }, { id: "start", label: "How to start a CCM program" }, { id: "faq", label: "Common questions" }]} />

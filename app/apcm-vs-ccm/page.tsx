@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CtaBand, Faq, GuideLinks, PageIntro, Toc } from "@/components/Blocks";
+import { ArticleMeta, CtaBand, Faq, GuideLinks, PageIntro, Sources, Toc } from "@/components/Blocks";
 import { JsonLd, articleSchema, breadcrumbs, faqPage, pageMetadata } from "@/lib/seo";
 
 const path = "/apcm-vs-ccm";
@@ -25,7 +25,7 @@ const compare = [
   ["Time tracking", "No minimum minutes", "At least 20 minutes of clinical staff time for 99490, 30 of practitioner time for 99491, 60 for complex 99487"],
   ["Codes", "G0556, G0557, G0558 (plus behavioral health add-ons G0568 to G0570 from 2026)", "99490, 99439, 99491, 99437, 99487, 99489"],
   ["Who bills", "The practitioner responsible for all of the patient's primary care", "Any eligible practitioner managing the chronic conditions, including specialists"],
-  ["Patients", "Any patient for whom the practice provides primary care, at three levels", "Patients with two or more qualifying chronic conditions"],
+  ["Patients", "Any patient for whom the practitioner provides primary care, at three levels", "Patients with two or more qualifying chronic conditions"],
   ["Consent", "Verbal or written, once, documented", "Verbal or written, once, documented"],
   ["Care plan", "Electronic, patient-centered, shared with the patient", "Comprehensive, electronic, shared with the patient"],
 ];
@@ -41,7 +41,7 @@ const faqs = [
   { q: "Do I need to track minutes for APCM?", a: "No. APCM has no time requirement, so minutes don't decide the code. You still document the services provided, such as care plan work, care transitions and patient communication." },
   { q: "Can specialists bill APCM?", a: "APCM is for the practitioner responsible for all of the patient's primary care. Specialists who manage a patient's chronic conditions usually bill CCM instead." },
   { q: "Is APCM always better than CCM?", a: "Not always. For patients who need a lot of care management time each month, time-based CCM with add-on codes can pay more. For patients who need less, APCM pays without a minimum. Many practices choose per patient." },
-  { q: "Does APCM need an initiating visit?", a: "For new patients, yes, unless the practice saw the patient within the past three years or provided APCM, CCM or PCM to them within the past year." },
+  { q: "Does APCM need an initiating visit?", a: "For new patients, yes. The exceptions are a visit with the same practice in the past three years, or APCM, CCM or PCM provided to the patient by the practice in the past year. An annual wellness visit can count when the APCM practitioner performs it." },
 ];
 
 export default function ApcmVsCcmPage() {
@@ -56,13 +56,14 @@ export default function ApcmVsCcmPage() {
 
       <article className="py-16">
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_300px] lg:gap-16">
-          <div className="prose-ccm max-w-3xl">
+          <div className="prose-ccm min-w-0 max-w-3xl">
+            <ArticleMeta path="/apcm-vs-ccm" />
             <p>Medicare introduced APCM in 2025 to pay primary care practices a monthly amount for managing a patient&apos;s care, without counting minutes. CCM still exists and still pays by time. Both are valid; the same practitioner just can&apos;t bill both for one patient in the same month.</p>
 
             <h2 id="apcm">What APCM is</h2>
             <p>APCM bundles care management, communication and population health work into one monthly code, billed by the practitioner who is responsible for all of the patient&apos;s primary care. Physicians and non-physician practitioners such as nurse practitioners and physician assistants can bill it, and clinical staff can do the work under general supervision.</p>
             <p>There are three levels, based on the patient:</p>
-            <div className="not-prose my-6 overflow-x-auto rounded-[16px] border border-leaf-line bg-white">
+            <div tabIndex={0} role="region" aria-label="Scrollable table" className="not-prose my-6 overflow-x-auto rounded-[16px] border border-leaf-line bg-white">
               <table className="w-full min-w-[480px] text-left text-[15px]">
                 <thead className="bg-leaf text-[14px] font-semibold text-leaf-ink">
                   <tr><th scope="col" className="px-5 py-3">Code</th><th scope="col" className="px-5 py-3">Level</th><th scope="col" className="px-5 py-3">Patient</th></tr>
@@ -77,7 +78,7 @@ export default function ApcmVsCcmPage() {
             <p>From January 2026, behavioral health add-on codes (G0568, G0569 and G0570) can be billed with a base APCM code in the same month.</p>
 
             <h2 id="compare">APCM and CCM side by side</h2>
-            <div className="not-prose my-6 overflow-x-auto rounded-[16px] border border-leaf-line bg-white">
+            <div tabIndex={0} role="region" aria-label="Scrollable table" className="not-prose my-6 overflow-x-auto rounded-[16px] border border-leaf-line bg-white">
               <table className="w-full min-w-[640px] text-left text-[15px]">
                 <thead className="bg-leaf text-[14px] font-semibold text-leaf-ink">
                   <tr><th scope="col" className="px-5 py-3"> </th><th scope="col" className="px-5 py-3">APCM</th><th scope="col" className="px-5 py-3">CCM</th></tr>
@@ -94,7 +95,7 @@ export default function ApcmVsCcmPage() {
             <p>CMS lists service elements the practice must be able to provide when clinically appropriate. Not every element is needed every month:</p>
             <ul>
               <li>Patient consent, verbal or written, documented once.</li>
-              <li>An initiating visit for new patients, unless seen in the past three years.</li>
+              <li>An initiating visit for new patients. It isn&apos;t needed if the practice had a visit with the patient in the past three years, or provided APCM, CCM or PCM to the patient in the past year.</li>
               <li>24/7 access to the care team and continuity of care.</li>
               <li>Comprehensive care management, including medication reconciliation.</li>
               <li>An electronic, patient-centered care plan shared with the patient.</li>
@@ -116,8 +117,7 @@ export default function ApcmVsCcmPage() {
             <h2 id="perfect-ccm">APCM and CCM in Perfect CCM</h2>
             <p>In Perfect CCM&apos;s billing review, each patient-month is set to either &ldquo;CCM by time&rdquo; or &ldquo;APCM monthly&rdquo;. For APCM, the level is suggested from the number of chronic conditions, and G0558 asks the reviewer to confirm Qualified Medicare Beneficiary status. Consent, the care plan and the month&apos;s work stay in one record either way. See <Link href="/features#billing">billing review in Perfect CCM</Link>.</p>
 
-            <h2 id="sources">Sources</h2>
-            <p className="text-[15px]">CMS, <a href="https://www.cms.gov/medicare/payment/fee-schedules/physician-fee-schedule/advanced-primary-care-management-services" rel="noopener">Advanced Primary Care Management Services</a>; AAFP, <a href="https://www.aafp.org/family-physician/practice-and-career/getting-paid/coding/advanced-primary-care-management.html" rel="noopener">Using APCM codes G0556, G0557 and G0558</a>. This guide summarizes Medicare guidance and isn&apos;t billing advice. Check current CMS rules and your Medicare Administrative Contractor before you bill.</p>
+            <Sources ids={["cmsApcm", "aafpApcm", "cmsCcm"]} />
           </div>
           <aside className="hidden lg:block">
             <Toc items={[

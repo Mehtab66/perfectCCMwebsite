@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CtaBand, Faq, GuideLinks, PageIntro, Toc } from "@/components/Blocks";
+import { ArticleMeta, CtaBand, Faq, GuideLinks, PageIntro, Sources, Toc } from "@/components/Blocks";
 import { JsonLd, articleSchema, breadcrumbs, faqPage, pageMetadata } from "@/lib/seo";
 
 const path = "/ccm-patient-consent";
@@ -48,8 +48,9 @@ export default function ConsentGuidePage() {
 
       <article className="py-16">
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_300px] lg:gap-16">
-          <div className="prose-ccm max-w-3xl">
-            <p>Consent is one of the first things an auditor checks on a CCM claim, and one of the easiest to get wrong. The rule itself is short. What trips practices up is documenting it the same way every time, for every patient, before the first month is billed.</p>
+          <div className="prose-ccm min-w-0 max-w-3xl">
+            <ArticleMeta path="/ccm-patient-consent" />
+            <p>Consent is one of the first things an auditor checks on a CCM claim. The rule itself is short. What trips practices up is documenting it the same way every time, for every patient, before the first month is billed.</p>
 
             <h2 id="when">When consent is needed</h2>
             <p>Get consent <strong>before CCM is billed for the first time</strong>. It is needed only once per patient. A new consent is required only when the patient moves to a different practitioner for CCM, and that practitioner records it before providing the service.</p>
@@ -94,8 +95,7 @@ export default function ConsentGuidePage() {
             <h2 id="perfect-ccm">How Perfect CCM records consent</h2>
             <p>When a patient is enrolled, Perfect CCM stores consent with the date, the method (verbal or written) and the staff member who took it. Patients without consent stay in a pending queue and don&apos;t reach billing review. See <Link href="/features#care">enrollment and consent in Perfect CCM</Link>, or read how consent fits into the month in our <Link href="/ccm-billing">CCM billing guide</Link>.</p>
 
-            <h2 id="sources">Sources</h2>
-            <p className="text-[15px]">CMS, <a href="https://www.cms.gov/outreach-and-education/medicare-learning-network-mln/mlnproducts/downloads/chroniccaremanagement.pdf" rel="noopener">Chronic Care Management Services, MLN909188</a> (June 2025 edition). This guide summarizes CMS guidance and isn&apos;t legal or billing advice. Check current CMS rules and your Medicare Administrative Contractor before you bill.</p>
+            <Sources ids={["cmsCcm"]} />
           </div>
           <aside className="hidden lg:block">
             <Toc

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CptTable, CtaBand, Faq, GuideLinks, PageIntro, Toc } from "@/components/Blocks";
+import { ArticleMeta, CptTable, CtaBand, Faq, GuideLinks, PageIntro, Sources, Toc } from "@/components/Blocks";
 import { JsonLd, articleSchema, breadcrumbs, faqPage, pageMetadata } from "@/lib/seo";
 
 const title = "CCM Billing Guide: CPT 99490, 99439, 99491";
@@ -20,7 +20,7 @@ const codes = [
   { code: "+99439", name: "Each additional 20 minutes", time: "40 and 60 minutes", note: "Add-on to 99490. CPT allows up to two units a month." },
   { code: "99491", name: "Non-complex CCM, billing practitioner", time: "At least 30 minutes", note: "Only time the physician or other qualified practitioner spends personally. Staff time does not count." },
   { code: "+99437", name: "Each additional 30 minutes", time: "60 minutes and up", note: "Add-on to 99491, practitioner time only." },
-  { code: "99487", name: "Complex CCM, clinical staff", time: "First 60 minutes", note: "Needs moderate or high complexity medical decision making and a care plan established or substantially revised." },
+  { code: "99487", name: "Complex CCM, clinical staff", time: "First 60 minutes", note: "Needs moderate or high complexity medical decision making, with the comprehensive care plan established, implemented, revised or monitored, plus at least 60 minutes of clinical staff time." },
   { code: "+99489", name: "Each additional 30 minutes", time: "90 minutes and up", note: "Add-on to 99487." },
 ];
 
@@ -48,11 +48,11 @@ export default function CcmBillingPage() {
 
       <section className="py-16 sm:py-20">
         <div className="wrap">
-          <h2 className="h2">The six CCM CPT codes</h2>
+          <h2 id="ccm-codes" className="h2 scroll-mt-24">The six CCM CPT codes</h2>
           <p className="lede mt-4 max-w-2xl">Three base codes start a month and three add-ons cover the extra time. Which pair you use depends on who spent the time and how complex the patient is.</p>
           <div className="mt-10"><CptTable /></div>
           <h3 className="h3 mt-14">What to know about each code</h3>
-          <div className="mt-4 overflow-x-auto rounded-[20px] border border-leaf-line bg-white">
+          <div tabIndex={0} role="region" aria-label="Scrollable table" className="mt-4 overflow-x-auto rounded-[20px] border border-leaf-line bg-white">
             <table className="w-full min-w-[720px] text-left text-[15px]">
               <caption className="sr-only">Chronic care management CPT codes, time required and notes</caption>
               <thead className="bg-leaf text-[14px] font-semibold text-leaf-ink">
@@ -75,13 +75,14 @@ export default function CcmBillingPage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-[13px] text-muted">CPT codes and descriptions are © American Medical Association. Check the current CMS Medicare Learning Network booklet on chronic care management for the full rules.</p>
+          <p className="mt-3 text-[13px] text-body">CPT codes and descriptions are © American Medical Association. Requirements summarized from CMS <a href="https://www.cms.gov/medicare/payment/fee-schedules/physician-fee-schedule/chronic-care-management-services" className="link" rel="noopener">Chronic Care Management Services</a>.</p>
         </div>
       </section>
 
       <article className="border-t border-line pb-8 pt-16">
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_300px] lg:gap-16">
-          <div className="prose-ccm max-w-3xl">
+          <div className="prose-ccm min-w-0 max-w-3xl">
+            <ArticleMeta path="/ccm-billing" />
           <h2 id="time">How time adds up across a month</h2>
           <p>CCM time is counted per patient per <strong>calendar month</strong>, not per 30 days. Minutes from several short contacts add together, so three calls of 7 minutes make 21 minutes and support 99490.</p>
           <ul>
@@ -104,11 +105,15 @@ export default function CcmBillingPage() {
           <h2 id="document">What to document for each minute</h2>
           <p>For every entry, record the date, who did the work, what was done and how long it took. Typical qualifying activities include medication reconciliation, care plan updates, phone calls with the patient or caregiver, coordinating with specialists and arranging community services.</p>
 
+          <h2 id="payment">What Medicare pays</h2>
+          <p>Payment depends on the code and the practice&apos;s location, and it changes every year with the Physician Fee Schedule. Look up your local amounts in the CMS <a href="https://www.cms.gov/medicare/physician-fee-schedule/search" rel="noopener">Physician Fee Schedule Look-Up Tool</a>, or estimate a program with our <Link href="/ccm-revenue-calculator">CCM revenue calculator</Link>.</p>
+
           <h2 id="perfect-ccm">How Perfect CCM handles CCM billing</h2>
           <p>Perfect CCM keeps a running total of qualifying minutes for every patient, separates staff time from practitioner time, and suggests the matching codes and units at month end. A billing specialist reviews each month before Perfect CCM builds a validated CMS-1500 and 837P claim. <Link href="/features#billing">See the billing features</Link>.</p>
+            <Sources ids={["cmsCcm", "cmsComplexChange", "cmsFeeLookup"]} />
           </div>
           <aside className="hidden lg:block">
-            <Toc items={[{ id: "time", label: "How time adds up across a month" }, { id: "denials", label: "Rules that cause denials" }, { id: "document", label: "What to document for each minute" }, { id: "perfect-ccm", label: "How Perfect CCM handles CCM billing" }, { id: "faq", label: "CCM billing questions" }]} />
+            <Toc items={[{ id: "ccm-codes", label: "The six CCM CPT codes" }, { id: "time", label: "How time adds up across a month" }, { id: "denials", label: "Rules that cause denials" }, { id: "document", label: "What to document for each minute" }, { id: "perfect-ccm", label: "How Perfect CCM handles CCM billing" }, { id: "faq", label: "CCM billing questions" }]} />
           </aside>
         </div>
       </article>
