@@ -21,6 +21,16 @@ export const sources = {
     publisher: "CMS",
     url: "https://www.cms.gov/medicare/physician-fee-schedule/search",
   },
+  cmsPfs2027: {
+    title: "Calendar Year 2027 Medicare Physician Fee Schedule Final Rule (fact sheet)",
+    publisher: "CMS",
+    url: "https://www.cms.gov/newsroom/fact-sheets/calendar-year-cy-2027-medicare-physician-fee-schedule-final-rule",
+  },
+  fr2027: {
+    title: "CY 2027 Payment Policies Under the Physician Fee Schedule, final rule (91 FR 70992)",
+    publisher: "Federal Register",
+    url: "https://www.federalregister.gov/documents/2026/11/09/2026-22743/medicare-and-medicaid-programs-cy-2027-payment-policies-under-the-physician-fee-schedule-and-other",
+  },
   aafpApcm: {
     title: "Using APCM codes G0556, G0557 and G0558",
     publisher: "AAFP",

@@ -1,10 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { rates } from "@/lib/medicare";
 
-// Defaults: CY 2026 Medicare national average non-facility (office) amounts, CMS-1832-F.
+// Defaults: estimated 2027 Medicare national average office amounts (lib/medicare.ts).
 // They are starting points only: the visitor can change every value, and local amounts differ.
-const DEFAULTS = { patients: 300, enrolled: 50, extra: 20, rate99490: 66.13, rate99439: 50.44 };
+const DEFAULTS = { patients: 300, enrolled: 50, extra: 20, rate99490: rates["99490"].y2027, rate99439: rates["99439"].y2027 };
 
 const money = (value: number) => value.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
@@ -43,8 +44,8 @@ export function RevenueCalculator() {
         <NumberField id="calc-enrolled" label="Share who enroll and reach 20 minutes" value={values.enrolled} onChange={set("enrolled")} max={100} suffix="%" />
         <NumberField id="calc-extra" label="Of those, share who reach 40 minutes" hint="Adds one 99439 unit each month." value={values.extra} onChange={set("extra")} max={100} suffix="%" />
         <div className="hidden sm:block" />
-        <NumberField id="calc-99490" label="Payment for 99490" hint="2026 national average, office." value={values.rate99490} onChange={set("rate99490")} step={0.01} max={1000} prefix="$" />
-        <NumberField id="calc-99439" label="Payment for 99439" hint="2026 national average, office." value={values.rate99439} onChange={set("rate99439")} step={0.01} max={1000} prefix="$" />
+        <NumberField id="calc-99490" label="Payment for 99490" hint="2027 national average (estimate), office." value={values.rate99490} onChange={set("rate99490")} step={0.01} max={1000} prefix="$" />
+        <NumberField id="calc-99439" label="Payment for 99439" hint="2027 national average (estimate), office." value={values.rate99439} onChange={set("rate99439")} step={0.01} max={1000} prefix="$" />
         <div className="sm:col-span-2">
           <button type="button" className="btn btn-ghost" onClick={() => setValues(DEFAULTS)}>Reset to defaults</button>
         </div>

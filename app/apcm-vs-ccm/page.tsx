@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArticleMeta, CtaBand, Faq, GuideLinks, PageIntro, Sources, Toc } from "@/components/Blocks";
+import { rates, usd, type RateCode } from "@/lib/medicare";
 import { JsonLd, articleSchema, breadcrumbs, faqPage, pageMetadata } from "@/lib/seo";
 
 const path = "/apcm-vs-ccm";
@@ -64,18 +65,18 @@ export default function ApcmVsCcmPage() {
             <p>APCM bundles care management, communication and population health work into one monthly code, billed by the practitioner who is responsible for all of the patient&apos;s primary care. Physicians and non-physician practitioners such as nurse practitioners and physician assistants can bill it, and clinical staff can do the work under general supervision.</p>
             <p>There are three levels, based on the patient:</p>
             <div tabIndex={0} role="region" aria-label="Scrollable table" className="not-prose my-6 overflow-x-auto rounded-[16px] border border-leaf-line bg-white">
-              <table className="w-full min-w-[480px] text-left text-[15px]">
+              <table className="w-full min-w-[560px] text-left text-[15px]">
                 <thead className="bg-leaf text-[14px] font-semibold text-leaf-ink">
-                  <tr><th scope="col" className="px-5 py-3">Code</th><th scope="col" className="px-5 py-3">Level</th><th scope="col" className="px-5 py-3">Patient</th></tr>
+                  <tr><th scope="col" className="px-5 py-3">Code</th><th scope="col" className="px-5 py-3">Level</th><th scope="col" className="px-5 py-3">Patient</th><th scope="col" className="px-5 py-3 text-right">2027 (est.)</th></tr>
                 </thead>
                 <tbody className="divide-y divide-leaf-line">
                   {levels.map(([code, level, who]) => (
-                    <tr key={code}><th scope="row" className="px-5 py-3 font-semibold text-ink">{code}</th><td className="px-5 py-3 text-body">{level}</td><td className="px-5 py-3 text-body">{who}</td></tr>
+                    <tr key={code}><th scope="row" className="px-5 py-3 font-semibold text-ink">{code}</th><td className="px-5 py-3 text-body">{level}</td><td className="px-5 py-3 text-body">{who}</td><td className="px-5 py-3 text-right tabular-nums text-body">{usd(rates[code as RateCode].y2027)}</td></tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p>From January 2026, behavioral health add-on codes (G0568, G0569 and G0570) can be billed with a base APCM code in the same month.</p>
+            <p>From January 2026, behavioral health add-on codes (G0568, G0569 and G0570) can be billed with a base APCM code in the same month. For 2027, CMS kept the APCM rules unchanged and raised the valuation of G0568 and G0569. The amounts above are estimated 2027 national averages for the office setting, from the CY 2027 final rule; your local amounts differ.</p>
 
             <h2 id="compare">APCM and CCM side by side</h2>
             <div tabIndex={0} role="region" aria-label="Scrollable table" className="not-prose my-6 overflow-x-auto rounded-[16px] border border-leaf-line bg-white">
@@ -117,7 +118,7 @@ export default function ApcmVsCcmPage() {
             <h2 id="perfect-ccm">APCM and CCM in Perfect CCM</h2>
             <p>In Perfect CCM&apos;s billing review, each patient-month is set to either &ldquo;CCM by time&rdquo; or &ldquo;APCM monthly&rdquo;. For APCM, the level is suggested from the number of chronic conditions, and G0558 asks the reviewer to confirm Qualified Medicare Beneficiary status. Consent, the care plan and the month&apos;s work stay in one record either way. See <Link href="/features#billing">billing review in Perfect CCM</Link>.</p>
 
-            <Sources ids={["cmsApcm", "aafpApcm", "cmsCcm"]} />
+            <Sources ids={["cmsApcm", "aafpApcm", "cmsCcm", "cmsPfs2027", "cmsFeeLookup"]} />
           </div>
           <aside className="hidden lg:block">
             <Toc items={[
