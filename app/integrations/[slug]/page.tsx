@@ -42,15 +42,16 @@ export default async function IntegrationPage({ params }: Props) {
       <PageIntro
         crumbs={crumbs}
         title={item.h1}
-        actions={item.status === "soon"
-          ? <><Link href={`/contact?topic=${item.slug}`} className="btn btn-primary">Ask for early access</Link><Link href="/integrations/twilio" className="btn btn-ghost">Use Twilio today</Link></>
+        actions={item.status === "progress"
+          ? <><Link href={`/contact?topic=${item.slug}`} className="btn btn-primary">Ask for early access</Link><Link href="/integrations" className="btn btn-ghost">All integrations</Link></>
           : <><Link href={`/demo?integration=${item.slug}`} className="btn btn-primary">Request {/^[aeiou]/i.test(item.name) ? "an" : "a"} {item.name} demo</Link><Link href="/integrations" className="btn btn-ghost">All integrations</Link></>}
       >
         <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-leaf-line bg-white px-3 py-1 text-[13.5px] font-medium text-leaf-ink">
-          <span className={`h-2 w-2 rounded-full ${item.status === "soon" ? "bg-[#b26a00]" : "bg-teal"}`} aria-hidden="true" />
+          <span className={`h-2 w-2 rounded-full ${item.status === "progress" ? "bg-[#b26a00]" : "bg-teal"}`} aria-hidden="true" />
           {item.kind}: {statusLabel[item.status]}
         </p>
         <p>{item.intro}</p>
+        {item.status === "progress" ? <p className="mt-4 text-[15.5px]">This connection is in progress. The sections below describe how it will work. Ask us for the current timeline; everything else in Perfect CCM works today.</p> : null}
       </PageIntro>
 
       <section aria-labelledby="why-h" className="py-16 sm:py-20">

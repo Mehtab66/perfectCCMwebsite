@@ -81,7 +81,7 @@ const groups = [
       { icon: "calendar", title: "Calendar", text: "Appointments, callbacks, tasks, suggested outreach and meetings on one day, week or month view." },
       { icon: "users", title: "Partner programs", text: "Home health, home care, palliative and skilled nursing partners enroll and follow their patients in the same system." },
       { icon: "plan", title: "Referrals and requests", text: "Track outside referrals and patient requests from opened to closed, with who is waiting on whom." },
-      { icon: "ehr", title: "EHR connection", text: "Approved care plans are sent to the physician's EHR through a FHIR endpoint, for systems such as eClinicalWorks (eCW), athenahealth and Epic." },
+      { icon: "ehr", title: "EHR connection (in progress)", text: "Connections that send approved care plans to the physician's EHR are in progress for eClinicalWorks (eCW), athenahealth and Epic." },
       { icon: "claim", title: "Patient documents", text: "Documents stay attached to the patient record, and only the people allowed to see the patient can open them." },
     ],
   },

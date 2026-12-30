@@ -105,7 +105,7 @@ export default function CarePlanGuidePage() {
             </ul>
 
             <h2 id="perfect-ccm">How Perfect CCM handles care plans</h2>
-            <p>Perfect CCM keeps goals, symptoms, interventions and medications for each condition. Each practice decides who can write care plans and whether a doctor must approve them; managers can approve plans written by reviewers, edits made during review are tracked, and every version is kept. AI can suggest goal ideas based on the patient&apos;s conditions once an administrator turns AI help on, and approved plans can be sent to the physician&apos;s EHR over FHIR. See <Link href="/features#care">care plans in Perfect CCM</Link>, the <Link href="/integrations">EHR integrations</Link>, or our guide to <Link href="/ccm-patient-consent">CCM patient consent</Link>.</p>
+            <p>Perfect CCM keeps goals, symptoms, interventions and medications for each condition. Each practice decides who can write care plans and whether a doctor must approve them; managers can approve plans written by reviewers, edits made during review are tracked, and every version is kept. AI can suggest goal ideas based on the patient&apos;s conditions once an administrator turns AI help on, and connections that send approved plans to the physician&apos;s EHR are in progress. See <Link href="/features#care">care plans in Perfect CCM</Link>, the <Link href="/integrations">EHR integrations</Link>, or our guide to <Link href="/ccm-patient-consent">CCM patient consent</Link>.</p>
 
             <Sources ids={["cmsCcm", "cmsComplexChange"]} note="The template uses blank prompts on purpose; the clinician fills in goals, medications and instructions for each patient. This guide isn't clinical or billing advice." />
           </div>
@@ -127,7 +127,7 @@ export default function CarePlanGuidePage() {
 
       <Faq items={faqs} title="Common questions about CCM care plans" />
       <GuideLinks current="/ccm-care-plan" />
-      <CtaBand title="Build, approve and share care plans in one place" text="See how Perfect CCM drafts, versions and sends care plans to the physician's EHR." />
+      <CtaBand title="Build, approve and share care plans in one place" text="See how Perfect CCM drafts, approves and versions care plans in a 30-minute demo." />
     </>
   );
 }

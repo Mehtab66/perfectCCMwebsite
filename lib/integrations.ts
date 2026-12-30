@@ -2,10 +2,9 @@
 // page read from here.
 //
 // status: change it here when a connection's state changes and every page follows.
-//   "live"       the connection is built and in use
-//   "onboarding" connected for each practice during setup
-//   "soon"       being built; practices can ask to be first
-export type IntegrationStatus = "live" | "onboarding" | "soon";
+//   "live"      the connection is built and in use
+//   "progress"  being built; the page describes how it will work and practices can ask for early access
+export type IntegrationStatus = "live" | "progress";
 
 export type IntegrationPage = {
   slug: string;
@@ -31,8 +30,7 @@ export type IntegrationPage = {
 
 export const statusLabel: Record<IntegrationStatus, string> = {
   live: "Available now",
-  onboarding: "Set up with your practice",
-  soon: "Coming soon",
+  progress: "In progress",
 };
 
 // Shared by every EHR page: what Perfect CCM's EHR connection does today (kept short; each vendor
@@ -53,13 +51,13 @@ export const integrationPages: IntegrationPage[] = [
     slug: "eclinicalworks",
     name: "eClinicalWorks",
     kind: "EHR",
-    status: "onboarding",
-    updated: "2026-12-24",
-    title: "eClinicalWorks CCM Integration (eCW)",
-    description: "Run chronic care management alongside eClinicalWorks: send approved CCM care plans to the eCW chart, track every delivery and keep CCM time and billing in one place.",
+    status: "progress",
+    updated: "2026-12-31",
+    title: "eClinicalWorks CCM Integration (eCW): In Progress",
+    description: "The eClinicalWorks connection for Perfect CCM is in progress: approved CCM care plans sent to the eCW chart, with delivery tracking. See how it will work.",
     keywords: ["eClinicalWorks CCM integration", "eCW chronic care management", "eClinicalWorks care plan", "eCW FHIR integration", "chronic care management software for eClinicalWorks"],
     h1: "Chronic care management for eClinicalWorks practices",
-    intro: "Keep eClinicalWorks as the practice's record and run the monthly CCM work in Perfect CCM: call lists, consent, care plans, time and billing review, with approved care plans sent back to the eCW chart.",
+    intro: "Keep eClinicalWorks as the practice's record and run the monthly CCM work in Perfect CCM: call lists, consent, care plans, time and billing review, and, once the connection is ready, send approved care plans back to the eCW chart.",
     why: "eClinicalWorks is one of the most widely used ambulatory EHRs, and many eCW practices already bill CCM. The hard part is rarely the EHR. It is tracking minutes per patient per month, keeping consent and care plans audit-ready, and knowing who is short of 20 minutes before the month closes. Perfect CCM does that work and keeps the eCW chart current.",
     does: ehrDoes,
     setup: [
@@ -75,20 +73,20 @@ export const integrationPages: IntegrationPage[] = [
       { q: "Does Perfect CCM replace eClinicalWorks?", a: "No. eClinicalWorks stays your EHR and legal record. Perfect CCM is where the care team runs the monthly CCM program, and approved care plans are sent to the eCW chart." },
       { q: "Does eClinicalWorks have its own CCM service?", a: "eClinicalWorks offers CCM services of its own. Perfect CCM is for practices that want to run the program with their own staff, with software built around CCM time, consent and billing review." },
       { q: "What do we need from eClinicalWorks to connect?", a: "An eClinicalWorks account with API access enabled for the practice. We confirm the details for your version during onboarding." },
-      { q: "Can we start before the eCW connection is live?", a: "Yes. The care team can enroll patients, log time and review billing in Perfect CCM from day one. The EHR connection can be switched on when it is ready." },
+      { q: "Can we start before the eCW connection is ready?", a: "Yes. The care team can enroll patients, log time and review billing in Perfect CCM from day one. The EHR connection can be switched on when it is ready." },
     ],
   },
   {
     slug: "athenahealth",
     name: "athenahealth",
     kind: "EHR",
-    status: "onboarding",
-    updated: "2026-12-24",
-    title: "athenahealth CCM Integration (athenaOne)",
-    description: "Run chronic care management alongside athenaOne: post approved CCM care plans to the athenahealth chart, track deliveries and keep CCM billing review in one place.",
+    status: "progress",
+    updated: "2026-12-31",
+    title: "athenahealth CCM Integration: In Progress",
+    description: "The athenahealth connection for Perfect CCM is in progress: approved CCM care plans posted to the athenaOne chart. See how it will work and ask for early access.",
     keywords: ["athenahealth CCM integration", "athenaOne chronic care management", "athenahealth care plan integration", "athenahealth FHIR", "CCM software for athenahealth"],
     h1: "Chronic care management for athenahealth practices",
-    intro: "Keep athenaOne as your EHR and billing system and run the monthly CCM work in Perfect CCM, with approved care plans sent back to the patient's athenahealth chart.",
+    intro: "Keep athenaOne as your EHR and billing system and run the monthly CCM work in Perfect CCM, and, once the connection is ready, send approved care plans back to the patient's athenahealth chart.",
     why: "athenaOne is a cloud EHR used by a large network of practices. Running CCM inside a general EHR usually means spreadsheets for minutes and consent. Perfect CCM keeps the CCM-specific work in one place and sends the results to the athenahealth chart.",
     does: ehrDoes,
     setup: [
@@ -111,13 +109,13 @@ export const integrationPages: IntegrationPage[] = [
     slug: "epic",
     name: "Epic",
     kind: "EHR",
-    status: "onboarding",
-    updated: "2026-12-24",
-    title: "Epic CCM Integration for Chronic Care Management",
-    description: "Run chronic care management alongside Epic: send approved CCM care plans to the Epic chart over FHIR, track deliveries and keep CCM time and billing in Perfect CCM.",
+    status: "progress",
+    updated: "2026-12-31",
+    title: "Epic CCM Integration: In Progress",
+    description: "The Epic connection for Perfect CCM is in progress: approved CCM care plans sent to the Epic chart over FHIR. See how it will work and who approves it.",
     keywords: ["Epic CCM integration", "Epic chronic care management", "Epic FHIR care plan", "Epic on FHIR CCM", "CCM software for Epic"],
     h1: "Chronic care management for practices on Epic",
-    intro: "Clinics and medical groups on Epic can run the monthly CCM program in Perfect CCM and send approved care plans to the patient's Epic chart.",
+    intro: "Clinics and medical groups on Epic can run the monthly CCM program in Perfect CCM and, once the connection is ready, send approved care plans to the patient's Epic chart.",
     why: "Epic connects to outside apps through FHIR APIs published on open.epic. For CCM, the useful part is getting the care plan the team works from into the record the physician reads. Perfect CCM handles the CCM work, and the plan lands in Epic.",
     does: ehrDoes,
     setup: [
@@ -141,7 +139,7 @@ export const integrationPages: IntegrationPage[] = [
     name: "Twilio",
     kind: "Phone system",
     status: "live",
-    updated: "2026-12-24",
+    updated: "2026-12-31",
     title: "Twilio Calling for Chronic Care Management",
     description: "Call CCM patients from the call list or chart through Twilio. Each call's outcome and length is saved to the record, and phone time stays separate from CCM minutes.",
     keywords: ["Twilio CCM calling", "chronic care management calling software", "CCM patient outreach calls", "click to call CCM", "Twilio healthcare calling"],
@@ -174,13 +172,13 @@ export const integrationPages: IntegrationPage[] = [
     slug: "ringcentral",
     name: "RingCentral",
     kind: "Phone system",
-    status: "soon",
-    updated: "2026-12-24",
-    title: "RingCentral Calling for CCM (Planned)",
-    description: "RingCentral calling is planned for Perfect CCM. See what it will do, how CCM teams on RingCentral can work today, and how to ask for early access.",
+    status: "progress",
+    updated: "2026-12-31",
+    title: "RingCentral Calling for CCM (In Progress)",
+    description: "RingCentral calling for Perfect CCM is in progress. See what it will do, how CCM teams on RingCentral can work today, and how to ask for early access.",
     keywords: ["RingCentral CCM", "RingCentral chronic care management", "RingCentral click to call healthcare", "CCM calling RingCentral", "RingCentral EHR calling"],
-    h1: "RingCentral calling for CCM teams (planned)",
-    intro: "RingCentral calling isn't available yet. When released, practices on RingCentral will be able to start CCM calls from the Perfect CCM call list using their existing numbers. Until then, teams dial as usual and log calls in Perfect CCM.",
+    h1: "RingCentral calling for CCM teams (in progress)",
+    intro: "RingCentral calling is in progress and isn't available yet. When released, practices on RingCentral will be able to start CCM calls from the Perfect CCM call list using their existing numbers. Until then, teams dial as usual and log calls in Perfect CCM.",
     why: "Many practices already run their phones on RingCentral and don't want a second phone system for care management. Calling through RingCentral keeps the practice's existing numbers, while Perfect CCM keeps the call outcome and follow-up on the patient's record.",
     does: [
       { title: "Your existing numbers", text: "Planned: calls will go out from the RingCentral numbers your practice already uses." },
