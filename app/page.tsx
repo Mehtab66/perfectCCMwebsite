@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import { CptTable, CtaBand, Faq, Icon, IntegrationGrid, screens } from "@/components/Blocks";
+import { CptTable, CtaBand, Faq, Icon, IntegrationGrid, screens, RelatedLinks } from "@/components/Blocks";
+import { related } from "@/lib/related";
 import { JsonLd, faqPage, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -16,7 +17,11 @@ export const metadata = {
 
 const headline = ["Run your CCM program", "without the spreadsheets."];
 
-const worksWith = ["eClinicalWorks", "athenahealth", "Epic", "Twilio", "RingCentral", "Google Calendar", "Google Meet", "FHIR", "CMS-1500", "837P", "ICD-10-CM"];
+// The strip under the hero. Keep in step with lib/integrations.ts: only what works today goes in "available".
+const worksWith = {
+  available: ["Twilio calling", "Google Calendar and Meet", "CMS-1500 and 837P claim files"],
+  progress: ["eClinicalWorks", "athenahealth", "Epic", "RingCentral"],
+};
 
 // Real panels cut from the app, shown as a grid of tiles.
 const tiles = {
@@ -74,7 +79,7 @@ const softwareApp = {
   image: `${site.url}${screens.dashboard.src}`,
   screenshot: Object.values(screens).map((item) => ({ "@type": "ImageObject", url: `${site.url}${item.src}`, caption: item.alt })),
   description: site.description,
-  featureList: ["CCM time tracking", "Daily call list", "Care plans", "Billing review", "CMS-1500 and 837P claims", "EHR integration (FHIR): eClinicalWorks, athenahealth", "Twilio calling", "Video calls", "AI call transcripts and summaries", "AI note help", "Google Calendar and Meet", "19 program reports", "Audit log"],
+  featureList: ["CCM time tracking", "Daily call list", "Care plans", "Billing review", "CMS-1500 and 837P claims", "Twilio calling", "Video calls", "AI call transcripts and summaries", "AI note help", "Google Calendar and Meet", "19 program reports", "Audit log"],
   audience: { "@type": "Audience", audienceType: "Medical practices, care coordinators, providers and medical billing teams" },
   publisher: { "@type": "Organization", name: site.name, url: site.url },
 };
@@ -119,14 +124,22 @@ export default function Home() {
 
       {/* Works with */}
       <section aria-labelledby="works-h" className="pb-4 pt-16 sm:pt-20">
-        <h2 id="works-h" className="reveal text-center text-[14.5px] font-medium text-muted">Works with the systems your practice already uses</h2>
-        <div className="relative mt-7 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
-          <ul className="marquee gap-14 pr-14">
-            {[...worksWith, ...worksWith].map((name, index) => (
-              <li key={`${name}-${index}`} aria-hidden={index >= worksWith.length ? true : undefined} className="whitespace-nowrap text-[22px] font-semibold tracking-tight text-muted">{name}</li>
-            ))}
-          </ul>
+        <h2 id="works-h" className="text-center text-[14.5px] font-medium text-muted">Connections</h2>
+        <div className="wrap mt-6 grid gap-6 text-center md:grid-cols-2 md:gap-10">
+          <div className="min-w-0">
+            <p className="text-[13.5px] font-semibold text-leaf-ink">Available now</p>
+            <ul className="mt-3 flex flex-wrap justify-center gap-x-8 gap-y-2">
+              {worksWith.available.map((name) => <li key={name} className="text-[19px] font-semibold tracking-tight text-ink">{name}</li>)}
+            </ul>
+          </div>
+          <div className="min-w-0">
+            <p className="text-[13.5px] font-semibold text-muted">In progress</p>
+            <ul className="mt-3 flex flex-wrap justify-center gap-x-8 gap-y-2">
+              {worksWith.progress.map((name) => <li key={name} className="text-[19px] font-semibold tracking-tight text-muted">{name}</li>)}
+            </ul>
+          </div>
         </div>
+        <p className="mt-6 text-center text-[14.5px] text-body"><Link href="/integrations" className="link">See what each connection does</Link></p>
       </section>
 
       {/* Bento of real app panels */}
@@ -222,8 +235,8 @@ export default function Home() {
         <div className="wrap">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="reveal max-w-2xl">
-              <h2 id="int-h" className="h2">Connects to your EHR, phones and calendar</h2>
-              <p className="lede mt-4">eClinicalWorks, athenahealth, Epic, Twilio, Google and your clearinghouse, so nobody types the same thing twice.</p>
+              <h2 id="int-h" className="h2">Connects to your phones, calendar and claims</h2>
+              <p className="lede mt-4">Twilio calling, Google Calendar and Meet, and claim files for your clearinghouse work today. EHR connections for eClinicalWorks, athenahealth and Epic are in progress.</p>
             </div>
             <Link href="/integrations" className="btn btn-ghost">All integrations</Link>
           </div>
@@ -250,6 +263,7 @@ export default function Home() {
         </div>
       </section>
 
+      <RelatedLinks title="Plan your CCM program" className="border-t border-line" items={[related.calculator, related.pricing, related.whoWeServe, related.guides, related.security, related.about]} />
       <div className="border-t border-line bg-mist-50">
         <Faq items={faqs} />
       </div>

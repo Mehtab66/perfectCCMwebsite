@@ -28,7 +28,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-[15px]">
               {group.links.map(([href, label]) => (
                 <li key={href}>
-                  {href.startsWith("http") ? <a href={href} className="hover:text-teal-darker">{label}</a> : <Link href={href} className="hover:text-teal-darker">{label}</Link>}
+                  {href.startsWith("http") ? <a href={href} className="hover:text-teal-darker">{label}</a> : <Link href={href} prefetch={false} className="hover:text-teal-darker">{label}</Link>}
                 </li>
               ))}
             </ul>

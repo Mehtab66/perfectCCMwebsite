@@ -124,23 +124,19 @@ body { background: #fff; color: var(--color-ink); font-family: var(--font-sans);
 
 
 /* ---------- Motion ----------
-   One entrance for the hero, a slow glow, a logo marquee, and sections that rise into view as you scroll.
+   One entrance for the hero (transform only, so text and the screenshot paint at once) and sections that rise into view as you scroll.
    Scroll reveals use CSS scroll timelines, so content is always in the HTML and visible where they are unsupported. */
-@keyframes rise-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes rise-in { from { transform: translateY(20px); } to { transform: none; } }
 /* Scroll reveals move content but never fade it, so text is always fully readable. */
 @keyframes reveal-up { from { transform: translateY(24px); } to { transform: none; } }
-@keyframes stage-in { from { opacity: 0; transform: perspective(2000px) translateY(90px) rotateX(14deg) scale(.96); } to { opacity: 1; transform: perspective(2000px) none; } }
-@keyframes glow { 0%, 100% { opacity: .75; transform: translateX(-50%) scale(1); } 50% { opacity: 1; transform: translateX(-50%) scale(1.08); } }
-@keyframes marquee { to { transform: translateX(-50%); } }
-@keyframes word-in { from { opacity: 0; transform: translateY(.5em); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes stage-in { from { transform: translateY(40px); } to { transform: none; } }
+@keyframes word-in { from { transform: translateY(.35em); } to { transform: none; } }
 @keyframes fill-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 .anim-rise { animation: rise-in .8s cubic-bezier(.2,.7,.2,1) both; }
-.anim-stage { animation: stage-in 1.2s cubic-bezier(.2,.7,.2,1) .45s both; transform-origin: top center; }
-.anim-glow { animation: glow 7s ease-in-out infinite; }
+.anim-stage { animation: stage-in .8s cubic-bezier(.2,.7,.2,1) both; }
+.anim-glow { transform: translateX(-50%); }
 .word { display: inline-block; animation: word-in .7s cubic-bezier(.2,.7,.2,1) both; }
-.marquee { display: flex; width: max-content; animation: marquee 32s linear infinite; }
-.marquee:hover { animation-play-state: paused; }
 
 @supports (animation-timeline: view()) {
   .reveal { animation: reveal-up linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
@@ -150,7 +146,7 @@ body { background: #fff; color: var(--color-ink); font-family: var(--font-sans);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .anim-rise, .anim-stage, .anim-glow, .word, .marquee, .reveal, .reveal-fill, .parallax-shot { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+  .anim-rise, .anim-stage, .word, .reveal, .reveal-fill, .parallax-shot { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
 }
 
 @keyframes load-bar { 0% { transform: translateX(-100%); } 100% { transform: translateX(400%); } }

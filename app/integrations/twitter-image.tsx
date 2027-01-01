@@ -5,5 +5,5 @@ export const size = ogSize;
 export const contentType = "image/png";
 
 export default function Image() {
-  return renderOg({ eyebrow: "Integrations", title: "EHR, phone, calendar and claims integrations", text: "FHIR EHRs such as eClinicalWorks, Twilio calling, Google Calendar and 837P claim files." });
+  return renderOg({ eyebrow: "Integrations", title: "EHR, phone, calendar and claims integrations", text: "Twilio calling, Google Calendar and Meet and 837P claim files today. EHR connections in progress." });
 }

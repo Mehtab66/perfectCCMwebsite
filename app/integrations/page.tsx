@@ -8,7 +8,7 @@ export const metadata = pageMetadata({
   description:
     "Call patients through Twilio and export CMS-1500 and 837P claims today. Connections for eClinicalWorks, athenahealth, Epic and RingCentral are in progress.",
   path: "/integrations",
-  keywords: ["CCM software EHR integration", "eClinicalWorks CCM integration", "eCW chronic care management", "FHIR care plan", "Twilio patient calling", "RingCentral CCM", "athenahealth CCM integration", "837P clearinghouse upload"],
+  keywords: ["CCM software EHR integration", "eClinicalWorks CCM integration", "eCW chronic care management", "Twilio patient calling", "RingCentral CCM", "athenahealth CCM integration", "837P clearinghouse upload"],
 });
 
 const crumbs = [{ name: "Home", path: "/" }, { name: "Integrations", path: "/integrations" }];
@@ -34,7 +34,7 @@ export default function IntegrationsPage() {
       <PageIntro
         crumbs={crumbs}
         title="Integrations for your EHR, phone system, calendar and claims"
-        actions={<><Link href="/demo" className="btn btn-primary">Ask about your systems</Link><Link href="/features" className="btn btn-ghost">See all features</Link></>}
+        actions={<><Link href="/contact?topic=integration" className="btn btn-primary">Ask about your systems</Link><Link href="/features" className="btn btn-ghost">See all features</Link></>}
       >
         <p>Perfect CCM fits around the systems your practice already runs. Available today: phone calling through Twilio, Google Calendar and Meet, and claim files your clearinghouse accepts. In progress: eClinicalWorks, athenahealth, Epic and RingCentral.</p>
       </PageIntro>
