@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArticleMeta, CptTable, CtaBand, Faq, GuideLinks, PageIntro, Sources, Toc } from "@/components/Blocks";
-import { conversionFactor, rates, usd } from "@/lib/medicare";
+import { conversionFactors, finalRule2027, rates, usd } from "@/lib/medicare";
 import { JsonLd, articleSchema, breadcrumbs, faqPage, pageMetadata } from "@/lib/seo";
 
 const title = "CCM Billing Guide: CPT 99490, 99439, 99491";
@@ -26,7 +26,7 @@ const codes = [
 ];
 
 const faqs = [
-  { q: "Did the CCM billing rules change for 2027?", a: "No. The CY 2027 Physician Fee Schedule final rule left the CCM, principal care management and APCM rules unchanged. Payment amounts fall slightly with the lower 2027 conversion factor; for example, the national average for 99490 in the office setting falls from about $66.13 to about $63.63." },
+  { q: "Did the CCM billing rules change for 2027?", a: `No. The CY 2027 Physician Fee Schedule final rule left the CCM, principal care management and APCM rules unchanged. The final rule lowered the conversion factor, but a law signed on 29 December 2026 (H.R. 2290) adds 2.365% for all of 2027, so the conversion factor is $${conversionFactors.y2027.standard}, almost the same as 2026. The national average for 99490 in the office setting is about $${rates["99490"].y2027.toFixed(2)} in 2027, compared with about $${rates["99490"].y2026.toFixed(2)} in 2026.` },
   { q: "How many minutes do you need to bill CPT 99490?", a: "CPT 99490 needs at least 20 minutes of clinical staff time in a calendar month, directed by a physician or other qualified health care professional. Each additional full 20 minutes can be billed with add-on code 99439." },
   { q: "Can 99490 and 99491 be billed in the same month?", a: "No. 99491 and 99437 describe time the billing practitioner spends personally and are not reported in the same calendar month as the clinical staff codes 99490, 99439, 99487 or 99489 for the same patient." },
   { q: "Can non-complex and complex CCM be billed together?", a: "No. In a given month a patient gets either non-complex CCM (99490 with 99439, or 99491 with 99437) or complex CCM (99487 with 99489), not both." },
@@ -108,12 +108,13 @@ export default function CcmBillingPage() {
           <p>For every entry, record the date, who did the work, what was done and how long it took. Typical qualifying activities include medication reconciliation, care plan updates, phone calls with the patient or caregiver, coordinating with specialists and arranging community services.</p>
 
           <h2 id="payment" className="scroll-mt-24">What Medicare pays in 2027</h2>
-          <p>For 2027, CMS kept the CCM, principal care management and APCM rules as they were. Payment moves mainly with the lower conversion factor, which falls 2.31% to ${conversionFactor.y2027} for most practices ({usd(conversionFactor.y2027Qp)} for Qualifying APM Participants). These are national averages for the office setting; your local amounts differ by payment locality.</p>
+          <p>For 2027, CMS kept the CCM, principal care management and APCM rules as they were. The final rule would have cut the conversion factor to ${finalRule2027.standard}, but Congress added a 2.365% increase for 2027, and H.R. 2290, signed on 29 December 2026, keeps it in place through 31 December 2027. The conversion factor for 2027 is therefore ${conversionFactors.y2027.standard} for most practices and ${conversionFactors.y2027.qp} for Qualifying APM Participants, almost the same as 2026.</p>
+          <p>The table shows national averages for the office (non-facility) setting for practices that aren&apos;t Qualifying APM Participants. Your amounts differ by payment locality, and the practitioner-time codes pay less in a facility setting.</p>
           <div tabIndex={0} role="region" aria-label="CCM payment amounts, 2026 and 2027" className="not-prose my-6 overflow-x-auto rounded-[16px] border border-leaf-line bg-white">
             <table className="w-full min-w-[520px] text-left text-[15px]">
-              <caption className="sr-only">Medicare national average payment, office setting, 2026 and estimated 2027</caption>
+              <caption className="sr-only">Medicare national average allowed amount, office setting, 2026 and 2027</caption>
               <thead className="bg-leaf text-[14px] font-semibold text-leaf-ink">
-                <tr><th scope="col" className="px-5 py-3">Code</th><th scope="col" className="px-5 py-3">Service</th><th scope="col" className="px-5 py-3 text-right">2026</th><th scope="col" className="px-5 py-3 text-right">2027 (est.)</th></tr>
+                <tr><th scope="col" className="px-5 py-3">Code</th><th scope="col" className="px-5 py-3">Service</th><th scope="col" className="px-5 py-3 text-right">2026</th><th scope="col" className="px-5 py-3 text-right">2027</th></tr>
               </thead>
               <tbody className="divide-y divide-leaf-line">
                 {(["99490", "99439", "99491", "99437", "99487", "99489"] as const).map((code) => (
@@ -122,11 +123,11 @@ export default function CcmBillingPage() {
               </tbody>
             </table>
           </div>
-          <p className="text-[15px]">2026 amounts are from the CY 2026 final rule. 2027 amounts are estimated from the CY 2027 final rule&apos;s relative value units and conversion factor; check your local amount in the CMS <a href="https://www.cms.gov/medicare/physician-fee-schedule/search" rel="noopener">Physician Fee Schedule Look-Up Tool</a>. The patient&apos;s 20% coinsurance is part of these amounts. Estimate a program with our <Link href="/ccm-revenue-calculator">CCM revenue calculator</Link>.</p>
+          <p className="text-[15px]">2026 amounts are from the CY 2026 final rule. 2027 amounts are each code&apos;s relative value units in the CMS January 2027 file (RVU27A) multiplied by ${conversionFactors.y2027.standard}, checked 1 January 2027. Check your local amount in the CMS <a href="https://www.cms.gov/medicare/physician-fee-schedule/search" rel="noopener">Physician Fee Schedule Look-Up Tool</a>. The patient&apos;s 20% coinsurance is part of these amounts. Estimate a program with our <Link href="/ccm-revenue-calculator">CCM revenue calculator</Link>.</p>
 
           <h2 id="perfect-ccm">How Perfect CCM handles CCM billing</h2>
           <p>Perfect CCM keeps a running total of qualifying minutes for every patient, separates staff time from practitioner time, and suggests the matching codes and units at month end. A billing specialist reviews each month before Perfect CCM builds a validated CMS-1500 and 837P claim. <Link href="/features#billing">See the billing features</Link>.</p>
-            <Sources ids={["cmsCcm", "cmsComplexChange", "cmsPfs2027", "fr2027", "cmsFeeLookup"]} />
+            <Sources ids={["cmsCcm", "cmsComplexChange", "cmsPfs2027", "fr2027", "hr2290", "cmsRvu27a", "cmsFeeLookup"]} />
           </div>
           <aside className="hidden lg:block">
             <Toc items={[{ id: "ccm-codes", label: "The six CCM CPT codes" }, { id: "payment", label: "What Medicare pays in 2027" }, { id: "time", label: "How time adds up across a month" }, { id: "denials", label: "Rules that cause denials" }, { id: "document", label: "What to document for each minute" }, { id: "perfect-ccm", label: "How Perfect CCM handles CCM billing" }, { id: "faq", label: "CCM billing questions" }]} />

@@ -177,3 +177,7 @@ Not tested here (needs staging with real settings): a successful delivery to sup
 Regression after these changes: 28 URLs × 8 widths = 224 checks, 0 issues. Crawl: 26 sitemap URLs, unique titles, valid JSON-LD, every Open Graph image 200. Lighthouse mobile: `/ccm-billing` 94/100/100/100, `/about` 95/100/100/100, `/terms` 96/100/100/100, `/integrations/epic` 98/100/100/100 (Performance/Accessibility/Best Practices/SEO), CLS 0.
 
 Pending: legal review of `/terms` and `/privacy` (add governing law and company legal name when known); billing reviewer sign-off on the 2027 amounts and the corrections.
+
+## Update, 1 January 2027
+
+The 2027 amounts above ($63.63 for 99490 and so on) used the final-rule conversion factor of $32.6286. H.R. 2290, signed 29 December 2026, keeps a 2.365% increase in place through 31 December 2027, so CMS's January files use $33.4002 ($33.5691 for qualifying APM participants). `lib/medicare.ts` now stores each code's RVUs and the conversion factor with its effective dates; 99490 is $65.13 and 99439 is $50.77. Two guides were added: `/ccm-vs-pcm-vs-rpm` and `/ccm-for-fqhc-rhc`.

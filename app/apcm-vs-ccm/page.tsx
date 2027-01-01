@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { ArticleMeta, CtaBand, Faq, GuideLinks, PageIntro, Sources, Toc } from "@/components/Blocks";
-import { rates, usd, type RateCode } from "@/lib/medicare";
+import { conversionFactors, rates, usd, type RateCode } from "@/lib/medicare";
 import { JsonLd, articleSchema, breadcrumbs, faqPage, pageMetadata } from "@/lib/seo";
 
 const path = "/apcm-vs-ccm";
 const title = "APCM vs CCM: G0556, G0557, G0558 Compared";
 const description =
-  "How advanced primary care management (APCM, HCPCS G0556 to G0558) differs from time-based chronic care management (CCM), who can bill each, and how to choose per patient.";
+  "How advanced primary care management (APCM, G0556 to G0558) differs from time-based chronic care management (CCM), who can bill each and how to choose.";
 
 export const metadata = pageMetadata({
   title,
@@ -64,10 +64,11 @@ export default function ApcmVsCcmPage() {
             <h2 id="apcm">What APCM is</h2>
             <p>APCM bundles care management, communication and population health work into one monthly code, billed by the practitioner who is responsible for all of the patient&apos;s primary care. Physicians and non-physician practitioners such as nurse practitioners and physician assistants can bill it, and clinical staff can do the work under general supervision.</p>
             <p>There are three levels, based on the patient:</p>
-            <div tabIndex={0} role="region" aria-label="Scrollable table" className="not-prose my-6 overflow-x-auto rounded-[16px] border border-leaf-line bg-white">
+            <div tabIndex={0} role="region" aria-label="APCM levels and 2027 payment" className="not-prose my-6 overflow-x-auto rounded-[16px] border border-leaf-line bg-white">
               <table className="w-full min-w-[560px] text-left text-[15px]">
+                <caption className="sr-only">APCM codes G0556 to G0558: level, patient and 2027 Medicare national average payment</caption>
                 <thead className="bg-leaf text-[14px] font-semibold text-leaf-ink">
-                  <tr><th scope="col" className="px-5 py-3">Code</th><th scope="col" className="px-5 py-3">Level</th><th scope="col" className="px-5 py-3">Patient</th><th scope="col" className="px-5 py-3 text-right">2027 (est.)</th></tr>
+                  <tr><th scope="col" className="px-5 py-3">Code</th><th scope="col" className="px-5 py-3">Level</th><th scope="col" className="px-5 py-3">Patient</th><th scope="col" className="px-5 py-3 text-right">2027</th></tr>
                 </thead>
                 <tbody className="divide-y divide-leaf-line">
                   {levels.map(([code, level, who]) => (
@@ -76,11 +77,12 @@ export default function ApcmVsCcmPage() {
                 </tbody>
               </table>
             </div>
-            <p>From January 2026, behavioral health add-on codes (G0568, G0569 and G0570) can be billed with a base APCM code in the same month. For 2027, CMS kept the APCM rules unchanged and raised the valuation of G0568 and G0569. The amounts above are estimated 2027 national averages for the office setting, from the CY 2027 final rule; your local amounts differ.</p>
+            <p>From January 2026, behavioral health add-on codes (G0568, G0569 and G0570) can be billed with a base APCM code in the same month. For 2027, CMS kept the APCM rules unchanged and raised the valuation of G0568 and G0569. The amounts above are 2027 national averages for the office setting, at the ${conversionFactors.y2027.standard} conversion factor that H.R. 2290 keeps in place through 31 December 2027. Your local amounts differ. Model a CCM program in the <Link href="/ccm-revenue-calculator">CCM revenue calculator</Link>.</p>
 
             <h2 id="compare">APCM and CCM side by side</h2>
-            <div tabIndex={0} role="region" aria-label="Scrollable table" className="not-prose my-6 overflow-x-auto rounded-[16px] border border-leaf-line bg-white">
+            <div tabIndex={0} role="region" aria-label="APCM and CCM compared" className="not-prose my-6 overflow-x-auto rounded-[16px] border border-leaf-line bg-white">
               <table className="w-full min-w-[640px] text-left text-[15px]">
+                <caption className="sr-only">APCM and CCM compared by eligibility, time, billing practitioner and other rules</caption>
                 <thead className="bg-leaf text-[14px] font-semibold text-leaf-ink">
                   <tr><th scope="col" className="px-5 py-3"> </th><th scope="col" className="px-5 py-3">APCM</th><th scope="col" className="px-5 py-3">CCM</th></tr>
                 </thead>
