@@ -54,7 +54,7 @@ export default function CcmBillingPage() {
           <p className="lede mt-4 max-w-2xl">Three base codes start a month and three add-ons cover the extra time. Which pair you use depends on who spent the time and how complex the patient is.</p>
           <div className="mt-10"><CptTable /></div>
           <h3 className="h3 mt-14">What to know about each code</h3>
-          <div tabIndex={0} role="region" aria-label="Scrollable table" className="mt-4 overflow-x-auto rounded-[20px] border border-leaf-line bg-white">
+          <div tabIndex={0} role="region" aria-label="CCM CPT codes and time required" className="mt-4 overflow-x-auto rounded-[20px] border border-leaf-line bg-white">
             <table className="w-full min-w-[720px] text-left text-[15px]">
               <caption className="sr-only">Chronic care management CPT codes, time required and notes</caption>
               <thead className="bg-leaf text-[14px] font-semibold text-leaf-ink">
@@ -85,6 +85,8 @@ export default function CcmBillingPage() {
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_300px] lg:gap-16">
           <div className="prose-ccm min-w-0 max-w-3xl">
             <ArticleMeta path="/ccm-billing" />
+          <p>For the base staff code in depth, with worked examples, see <Link href="/cpt-99490">CPT 99490 billing requirements</Link>.</p>
+
           <h2 id="time">How time adds up across a month</h2>
           <p>CCM time is counted per patient per <strong>calendar month</strong>, not per 30 days. Minutes from several short contacts add together, so three calls of 7 minutes make 21 minutes and support 99490.</p>
           <ul>
@@ -100,12 +102,12 @@ export default function CcmBillingPage() {
           <h3>Consent must come first</h3>
           <p>Record the patient&apos;s verbal or written consent, including that cost-sharing applies and that they can stop at any time, before billing the first month. Our <Link href="/ccm-patient-consent">CCM consent guide</Link> lists what to explain and document.</p>
           <h3>One practitioner per month</h3>
-          <p>Only one practitioner is paid for CCM for a patient in a given month. Agree with other practices who manages the patient&apos;s chronic conditions.</p>
+          <p>Only one practitioner is paid for CCM for a patient in a given month. Agree with other practices who manages the patient&apos;s chronic conditions. More causes and fixes are in <Link href="/ccm-billing-denials">CCM billing denials</Link>.</p>
           <h3>The claim must match the record</h3>
-          <p>The rendering provider&apos;s NPI, the patient&apos;s Medicare Beneficiary Identifier, the ICD-10 codes for the chronic conditions and the date of service all have to be right. A missing or invalid value is the most common reason a CCM claim is rejected.</p>
+          <p>The rendering provider&apos;s NPI, the patient&apos;s Medicare Beneficiary Identifier, the ICD-10 codes for the chronic conditions and the date of service all have to be right. A missing or invalid value can get the claim rejected before it is processed, so check them before you submit.</p>
 
           <h2 id="document">What to document for each minute</h2>
-          <p>For every entry, record the date, who did the work, what was done and how long it took. Typical qualifying activities include medication reconciliation, care plan updates, phone calls with the patient or caregiver, coordinating with specialists and arranging community services.</p>
+          <p>For every entry, record the date, who did the work, what was done and how long it took; see <Link href="/ccm-documentation-examples">documentation examples</Link>. Typical qualifying activities include medication reconciliation, care plan updates, phone calls with the patient or caregiver, coordinating with specialists and arranging community services.</p>
 
           <h2 id="payment" className="scroll-mt-24">What Medicare pays in 2027</h2>
           <p>For 2027, CMS kept the CCM, principal care management and APCM rules as they were. The final rule would have cut the conversion factor to ${finalRule2027.standard}, but Congress added a 2.365% increase for 2027, and H.R. 2290, signed on 29 December 2026, keeps it in place through 31 December 2027. The conversion factor for 2027 is therefore ${conversionFactors.y2027.standard} for most practices and ${conversionFactors.y2027.qp} for Qualifying APM Participants, almost the same as 2026.</p>

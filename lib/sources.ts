@@ -61,6 +61,31 @@ export const sources = {
     publisher: "CMS",
     url: "https://www.cms.gov/fqhc-rhc-news-announcements",
   },
+  cmsClaims9: {
+    title: "Medicare Claims Processing Manual, chapter 9 (RHCs and FQHCs), section 60.8, rev. 13803",
+    publisher: "CMS",
+    url: "https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/clm104c09.pdf",
+  },
+  mlnFqhc: {
+    title: "MLN006397 Federally Qualified Health Center (March 2026)",
+    publisher: "CMS Medicare Learning Network",
+    url: "https://www.cms.gov/files/document/mln006397-federally-qualified-health-center.pdf",
+  },
+  mlnRhc: {
+    title: "MLN006398 Information for Rural Health Clinics (January 2026)",
+    publisher: "CMS Medicare Learning Network",
+    url: "https://www.cms.gov/files/document/mln006398-information-rural-health-clinics.pdf",
+  },
+  cmsClaims1: {
+    title: "Medicare Claims Processing Manual, chapter 1: timely filing (section 70) and unprocessable claims (section 80.3)",
+    publisher: "CMS",
+    url: "https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/clm104c01.pdf",
+  },
+  cmsAppeals: {
+    title: "Original Medicare (fee-for-service) appeals",
+    publisher: "CMS",
+    url: "https://www.cms.gov/medicare/appeals-grievances/fee-for-service",
+  },
   nachcCareCoord: {
     title: "Building Blocks of Care Coordination, Part II: billing specifics",
     publisher: "NACHC",
