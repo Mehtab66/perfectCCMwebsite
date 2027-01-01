@@ -4,7 +4,7 @@ import { JsonLd, breadcrumbs, pageMetadata } from "@/lib/seo";
 import { integrationPages, statusLabel } from "@/lib/integrations";
 
 export const metadata = pageMetadata({
-  title: "CCM Integrations: eClinicalWorks, athenahealth, Twilio",
+  title: "CCM Software Integrations: EHR and Calling",
   description:
     "Call patients through Twilio and export CMS-1500 and 837P claims today. Connections for eClinicalWorks, athenahealth, Epic and RingCentral are in progress.",
   path: "/integrations",

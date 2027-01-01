@@ -3,9 +3,9 @@ import { CtaBand, FeatureList, PageIntro, Shot } from "@/components/Blocks";
 import { JsonLd, breadcrumbs, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "CCM Software Features: Time Tracking, Care Plans, Claims",
+  title: "CCM Software Features: Time, Care Plans and Claims",
   description:
-    "Every Perfect CCM feature: call lists, consent, care plans, CCM time tracking, billing review for CCM, APCM and TCM, CMS-1500 and 837P claims, audit packs and reports.",
+    "Every Perfect CCM feature: call lists, consent, care plans, time tracking, billing review for CCM, APCM and TCM, CMS-1500 and 837P claims and audit packs.",
   path: "/features",
   keywords: ["CCM time tracking software", "care plan software", "CCM billing review", "CMS-1500 software", "837P file", "secondary insurance claims"],
 });

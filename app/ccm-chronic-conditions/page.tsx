@@ -3,7 +3,7 @@ import { ArticleMeta, CtaBand, Faq, GuideLinks, PageIntro, Sources, Toc } from "
 import { JsonLd, articleSchema, breadcrumbs, faqPage, pageMetadata } from "@/lib/seo";
 
 const path = "/ccm-chronic-conditions";
-const title = "Chronic Conditions That Qualify for CCM (With ICD-10)";
+const title = "CCM Qualifying Chronic Conditions and ICD-10 Codes";
 const description =
   "Which chronic conditions qualify for Medicare chronic care management (CCM): the CMS rule, common qualifying diseases with ICD-10 codes and how to count them.";
 
