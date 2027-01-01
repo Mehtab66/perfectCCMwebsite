@@ -41,7 +41,7 @@ export default function GuidePage() {
           <p>Most of the work that keeps a chronically ill patient stable happens between appointments: checking that medications are being taken, following up after a hospital stay, adjusting the plan when symptoms change. Since 2015, Medicare has paid practices for that work through the chronic care management codes.</p>
 
           <h2 id="eligible">Which patients qualify for CCM</h2>
-          <p>A patient is eligible when they have <strong>two or more chronic conditions</strong> that are expected to last at least 12 months, or until death, and that put them at significant risk of death, acute exacerbation or decompensation, or functional decline. Common pairs include diabetes and hypertension, heart failure and COPD, or chronic kidney disease and arthritis.</p>
+          <p>A patient is eligible when they have <strong>two or more chronic conditions</strong> that are expected to last at least 12 months, or until death, and that put them at significant risk of death, acute exacerbation or decompensation, or functional decline. Common pairs include diabetes and hypertension, heart failure and COPD, or chronic kidney disease and arthritis. A patient with one high-risk condition may fit principal care management instead; see <Link href="/ccm-vs-pcm-vs-rpm">CCM vs PCM vs RPM</Link>.</p>
 
           <h2 id="provide">What a practice must provide</h2>
           <ul>
@@ -55,10 +55,10 @@ export default function GuidePage() {
           </ul>
 
           <h2 id="billing">How CCM is billed</h2>
-          <p>CCM is billed once per patient per calendar month based on time. The base code, CPT 99490, needs at least 20 minutes of clinical staff time. Add-on and alternative codes cover more time, time spent by the practitioner personally, and complex patients. Our <Link href="/ccm-billing">CCM billing guide</Link> covers each code and the rules between them.</p>
+          <p>CCM is billed once per patient per calendar month based on time. The base code, CPT 99490, needs at least 20 minutes of clinical staff time. Add-on and alternative codes cover more time, time spent by the practitioner personally, and complex patients. Our <Link href="/ccm-billing">CCM billing guide</Link> covers each code and the rules between them. Health centers and rural clinics can read <Link href="/ccm-for-fqhc-rhc">CCM for FQHCs and RHCs</Link>.</p>
 
           <h2 id="why">Why practices run CCM programs</h2>
-          <p>CCM gives patients a direct line to their care team and catches problems before they become emergency visits. For the practice it adds steady monthly revenue for work that is often already being done but not billed.</p>
+          <p>CCM gives patients a direct line to their care team and catches problems before they become emergency visits. For the practice it adds steady monthly revenue for work that is often already being done but not billed. Estimate what it could add with the <Link href="/ccm-revenue-calculator">CCM revenue calculator</Link>.</p>
 
           <h2 id="start">How to start a CCM program</h2>
           <ul>

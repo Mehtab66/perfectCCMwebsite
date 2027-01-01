@@ -11,10 +11,12 @@ export const reviewer: Person | null = null;
 
 export const guideDates: Record<string, { published: string; checked: string }> = {
   "/what-is-chronic-care-management": { published: "2026-12-13", checked: "2026-12-31" },
-  "/ccm-billing": { published: "2026-12-13", checked: "2026-12-31" },
+  "/ccm-billing": { published: "2026-12-13", checked: "2027-01-01" },
   "/ccm-chronic-conditions": { published: "2026-12-24", checked: "2026-12-31" },
-  "/apcm-vs-ccm": { published: "2026-12-24", checked: "2026-12-31" },
+  "/apcm-vs-ccm": { published: "2026-12-24", checked: "2027-01-01" },
   "/ccm-patient-consent": { published: "2026-12-24", checked: "2026-12-31" },
   "/ccm-care-plan": { published: "2026-12-24", checked: "2026-12-31" },
   "/ccm-audit-checklist": { published: "2026-12-24", checked: "2026-12-31" },
+  "/ccm-vs-pcm-vs-rpm": { published: "2027-01-01", checked: "2027-01-01" },
+  "/ccm-for-fqhc-rhc": { published: "2027-01-01", checked: "2027-01-01" },
 };
