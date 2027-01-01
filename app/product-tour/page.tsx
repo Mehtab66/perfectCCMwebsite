@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { CtaBand, PageIntro, Shot } from "@/components/Blocks";
+import { CtaBand, PageIntro, Shot, RelatedLinks } from "@/components/Blocks";
+import { related } from "@/lib/related";
 import { JsonLd, breadcrumbs, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -41,6 +42,7 @@ export default function TourPage() {
           ))}
         </ol>
       </section>
+      <RelatedLinks title="After the tour" className="border-t border-line" items={[related.pricing, related.features, related.integrations, related.demo]} />
       <CtaBand />
     </>
   );

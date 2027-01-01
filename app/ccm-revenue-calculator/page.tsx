@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { CtaBand, GuideLinks, PageIntro } from "@/components/Blocks";
+import { CtaBand, GuideLinks, PageIntro, RelatedLinks } from "@/components/Blocks";
 import { RevenueCalculator } from "@/components/RevenueCalculator";
+import { related } from "@/lib/related";
 import { JsonLd, breadcrumbs, pageMetadata } from "@/lib/seo";
 import { conversionFactors, rates, usd } from "@/lib/medicare";
 import { sources } from "@/lib/sources";
@@ -39,6 +40,7 @@ export default function CalculatorPage() {
         </div>
       </section>
       <GuideLinks current={path} />
+      <RelatedLinks title="Related" className="border-t border-line" items={[related.pricing, related.billing, { href: "/apcm-vs-ccm", title: "APCM vs CCM", text: "When a flat monthly APCM code fits better than time-based CCM." }]} />
       <CtaBand title="See how Perfect CCM tracks every billable minute" text="In a 30-minute demo we enroll a sample patient, log time and show the month-end billing review." />
     </>
   );

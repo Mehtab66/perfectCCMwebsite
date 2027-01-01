@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { CheckList, Faq, PageIntro } from "@/components/Blocks";
+import { CheckList, Faq, PageIntro, RelatedLinks } from "@/components/Blocks";
+import { related } from "@/lib/related";
 import { JsonLd, breadcrumbs, faqPage, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -85,6 +86,7 @@ export default function PricingPage() {
           <p className="mt-8 text-[15.5px] text-body">Weighing the cost against what CCM pays? Try the <Link href="/ccm-revenue-calculator" className="link">CCM revenue calculator</Link> or read <Link href="/ccm-billing" className="link">what Medicare pays in 2027</Link>.</p>
         </div>
       </section>
+      <RelatedLinks title="Before you ask for a quote" className="border-t border-line" items={[related.tour, related.integrations, related.whoWeServe]} />
       <Faq items={faqs} title="Pricing questions" />
     </>
   );

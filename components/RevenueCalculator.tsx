@@ -80,6 +80,7 @@ export function RevenueCalculator() {
             <Link href="/contact?topic=pricing" className="btn btn-primary">Ask for a quote</Link>
             <Link href="/demo" className="btn btn-outline">Book a demo</Link>
           </div>
+          <p className="mt-4 text-[14.5px] text-body"><Link href="/pricing" className="link">View pricing</Link> to see what a quote covers.</p>
         </div>
       </div>
     </div>

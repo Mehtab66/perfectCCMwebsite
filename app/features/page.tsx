@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { CtaBand, FeatureList, PageIntro, Shot } from "@/components/Blocks";
+import { CtaBand, FeatureList, PageIntro, Shot, RelatedLinks } from "@/components/Blocks";
+import { related } from "@/lib/related";
 import { JsonLd, breadcrumbs, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -123,6 +124,7 @@ export default function FeaturesPage() {
           </div>
         </section>
       ))}
+      <RelatedLinks title="Next steps" className="border-t border-line" items={[related.tour, related.pricing, related.calculator, related.whoWeServe, related.integrations, related.security]} />
       <CtaBand />
     </>
   );

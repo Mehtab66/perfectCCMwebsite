@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { CtaBand, Faq, FeatureList, GuideLinks, PageIntro } from "@/components/Blocks";
+import { CtaBand, Faq, FeatureList, GuideLinks, PageIntro, RelatedLinks } from "@/components/Blocks";
+import { related } from "@/lib/related";
 import { JsonLd, breadcrumbs, faqPage, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -73,6 +74,12 @@ export default function WhoPage() {
           <FeatureList items={partners} />
         </div>
       </section>
+      <RelatedLinks title="Guides for your kind of practice" className="border-t border-line" items={[
+        { href: "/ccm-software-for-small-practices", title: "Small and independent practices", text: "Running CCM with a small team, and what to look for in software." },
+        { href: "/ccm-software-for-primary-care", title: "Primary care", text: "How physicians and clinical staff split the CCM month." },
+        { href: "/ccm-for-fqhc-rhc", title: "FQHCs and rural health clinics", text: "How health centers bill care management now that G0511 is retired." },
+        related.pricing,
+      ]} />
       <GuideLinks title="New to chronic care management?" />
       <Faq items={faqs} title="Questions practices ask" />
       <CtaBand />

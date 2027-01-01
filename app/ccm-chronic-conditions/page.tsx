@@ -69,6 +69,7 @@ export default function ConditionsPage() {
                 <h3>{group.system}</h3>
                 <div tabIndex={0} role="region" aria-label={`${group.system}: conditions and ICD-10-CM codes`} className="not-prose my-4 overflow-x-auto rounded-[14px] border border-leaf-line bg-white">
                   <table className="w-full min-w-[420px] text-left text-[15px]">
+                    <caption className="sr-only">{`${group.system}: qualifying conditions and example ICD-10-CM codes`}</caption>
                     <thead className="bg-leaf text-[13.5px] font-semibold text-leaf-ink">
                       <tr><th scope="col" className="px-5 py-2.5">Condition</th><th scope="col" className="px-5 py-2.5">ICD-10-CM</th></tr>
                     </thead>

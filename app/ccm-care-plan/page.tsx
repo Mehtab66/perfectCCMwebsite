@@ -63,8 +63,9 @@ export default function CarePlanGuidePage() {
 
             <h2 id="elements">Typical care plan elements</h2>
             <p>CMS lists these as the typical elements of a CCM care plan:</p>
-            <div tabIndex={0} role="region" aria-label="Scrollable table" className="not-prose my-6 overflow-x-auto rounded-[16px] border border-leaf-line bg-white">
+            <div tabIndex={0} role="region" aria-label="Care plan elements" className="not-prose my-6 overflow-x-auto rounded-[16px] border border-leaf-line bg-white">
               <table className="w-full min-w-[560px] text-left text-[15px]">
+                <caption className="sr-only">Typical elements of a CCM comprehensive care plan and what each covers</caption>
                 <thead className="bg-leaf text-[14px] font-semibold text-leaf-ink">
                   <tr><th scope="col" className="px-5 py-3">Element</th><th scope="col" className="px-5 py-3">What it covers</th></tr>
                 </thead>

@@ -63,11 +63,11 @@ export default function GuidePage() {
           <h2 id="start">How to start a CCM program</h2>
           <ul>
             <li>Find eligible patients with two or more chronic conditions in your panel.</li>
-            <li>Decide who on your staff will coordinate care and who supervises.</li>
+            <li>Decide who on your staff will coordinate care and who supervises; see <Link href="/ccm-staffing-requirements">CCM staffing requirements</Link>.</li>
             <li>Set up consent, care plan templates and a way to log time per patient.</li>
             <li>Agree on a month-end routine to review minutes and send claims.</li>
           </ul>
-          <p>Perfect CCM gives you each of those pieces in one place. <Link href="/features">See how it works</Link>.</p>
+          <p>The full plan is in <Link href="/how-to-start-a-ccm-program">how to start a CCM program</Link>. Perfect CCM gives you each of those pieces in one place. <Link href="/features">See how it works</Link>.</p>
             <Sources ids={["cmsCcm", "cmsApcm"]} />
           </div>
           <aside className="hidden lg:block">

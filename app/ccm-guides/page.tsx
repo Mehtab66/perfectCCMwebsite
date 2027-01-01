@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { CtaBand, PageIntro } from "@/components/Blocks";
+import { CtaBand, PageIntro, RelatedLinks } from "@/components/Blocks";
+import { related } from "@/lib/related";
 import { JsonLd, breadcrumbs, pageMetadata } from "@/lib/seo";
 import { guides, site } from "@/lib/site";
 
@@ -46,8 +47,10 @@ export default function GuidesPage() {
             ))}
           </ol>
           <p className="mt-10 max-w-[70ch] text-[15px] text-body">New to CCM? Start with <Link href="/what-is-chronic-care-management" className="link">what chronic care management is</Link>, then read the <Link href="/ccm-billing" className="link">CCM billing guide</Link>. When you&apos;re ready to run the program, see <Link href="/features" className="link">Perfect CCM&apos;s features</Link>.</p>
+          <p className="mt-4 max-w-[70ch] text-[15px] text-body">Printable resources: the <a href="/resources/ccm-audit-checklist.pdf" className="link">CCM audit checklist (PDF)</a> and the <a href="/resources/ccm-care-plan-template.pdf" className="link">CCM care plan template (PDF)</a>.</p>
         </div>
       </section>
+      <RelatedLinks title="Tools for running a program" className="border-t border-line" items={[related.calculator, related.start, related.implementation, related.tour, related.pricing]} />
       <CtaBand />
     </>
   );

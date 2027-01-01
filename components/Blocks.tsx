@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { guideDates, reviewer, team } from "@/lib/editorial";
-import { guides, site } from "@/lib/site";
+import { relatedGuides, site } from "@/lib/site";
 import { sources, sourcesChecked, type SourceId } from "@/lib/sources";
 
 // ---------- Small icons (line style, same family as the app's lucide icons) ----------
@@ -263,12 +263,13 @@ export function ArticleMeta({ path }: { path: string }) {
   if (!dates) return null;
   return (
     <p className="not-prose mb-8 flex flex-wrap gap-x-5 gap-y-1 border-b border-line pb-5 text-[14px] text-body">
-      <span>By <span className="font-semibold text-ink">{team.name}</span></span>
+      <span>By <Link href={team.bioPath ?? "/about"} className="font-semibold text-ink underline decoration-leaf-line underline-offset-4 hover:decoration-teal">{team.name}</Link></span>
       {reviewer ? (
         <span>Reviewed by {reviewer.bioPath ? <Link href={reviewer.bioPath} className="link">{reviewer.name}</Link> : <span className="font-semibold text-ink">{reviewer.name}</span>}{reviewer.credentials ? `, ${reviewer.credentials}` : ""}</span>
       ) : null}
       <span>Published <time dateTime={dates.published}>{longDate(dates.published)}</time></span>
       <span>Last checked against CMS guidance <time dateTime={dates.checked}>{longDate(dates.checked)}</time></span>
+      <Link href="/editorial-policy" className="link">How we check our guides</Link>
     </p>
   );
 }
@@ -290,7 +291,7 @@ export function Sources({ ids, note }: { ids: SourceId[]; note?: string }) {
 
 // Links to the other CCM guides, from the list in lib/site.ts.
 export function GuideLinks({ current, title = "More CCM guides" }: { current?: string; title?: string }) {
-  const items = guides.filter((guide) => guide.path !== current);
+  const items = relatedGuides(current);
   return (
     <section aria-labelledby="guides-h" className="border-t border-line bg-mist-50 py-16 sm:py-20">
       <div className="wrap">
@@ -346,5 +347,27 @@ export function FeatureList({ items, columns = 2 }: { items: { title: string; te
         </div>
       ))}
     </dl>
+  );
+}
+
+// A short set of related pages at the end of a section. Each item says why you'd go there, so the
+// link text stays descriptive and the set stays small (three to six items).
+export function RelatedLinks({ title, items, className = "" }: { title: string; items: { href: string; title: string; text: string }[]; className?: string }) {
+  return (
+    <section aria-labelledby="related-h" className={`py-14 sm:py-16 ${className}`}>
+      <div className="wrap">
+        <h2 id="related-h" className="h2">{title}</h2>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((item) => (
+            <li key={item.href} className="min-w-0">
+              <Link href={item.href} className="card card-hover block h-full p-5">
+                <span className="block text-[16.5px] font-semibold text-ink">{item.title}</span>
+                <span className="mt-1.5 block text-[15px] leading-relaxed text-body">{item.text}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
