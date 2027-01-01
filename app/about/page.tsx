@@ -59,7 +59,13 @@ export default function AboutPage() {
           </ul>
         </div>
       </section>
-      <section className="py-14 sm:py-16" aria-labelledby="contact-h">
+      <section id="editorial" className="py-14 sm:py-16" aria-labelledby="editorial-h">
+        <div className="wrap max-w-3xl">
+          <h2 id="editorial-h" className="h2">Our guides</h2>
+          <p className="mt-4 text-[17px] leading-relaxed text-body">The <Link href="/ccm-guides" className="link">CCM guides</Link> are written by the Perfect CCM team from CMS manuals, fee schedule rules and MLN booklets, and each shows the date it was last checked against them. The <Link href="/editorial-policy" className="link">editorial policy</Link> explains how we research, update and correct them. They explain Medicare rules; they aren&apos;t billing or legal advice for your practice.</p>
+        </div>
+      </section>
+      <section className="border-t border-line py-14 sm:py-16" aria-labelledby="contact-h">
         <div className="wrap max-w-3xl">
           <h2 id="contact-h" className="h2">Contact</h2>
           <p className="mt-4 text-[17px] leading-relaxed text-body">Email <a href={`mailto:${site.email}`} className="link">{site.email}</a>, send a question through our <Link href="/contact" className="link">contact page</Link>, or <Link href="/demo" className="link">request a demo</Link>. Customers can <a href={site.appUrl} className="link">sign in to Perfect CCM</a>.</p>

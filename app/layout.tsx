@@ -69,6 +69,7 @@ export const viewport: Viewport = {
 const organization = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${site.url}/#organization`,
   name: site.name,
   url: site.url,
   logo: `${site.url}/brand/icon-512.png`,

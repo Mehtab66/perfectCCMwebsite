@@ -47,8 +47,8 @@ export function articleSchema({ path, title, description, published }: { path: s
     dateModified: pageUpdated(path),
     inLanguage: "en-US",
     image: `${site.url}${path}/opengraph-image`,
-    author: { "@type": "Organization", name: site.name, url: site.url },
-    publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: `${site.url}/brand/icon-512.png` } },
+    author: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: `${site.url}/about` },
+    publisher: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, logo: { "@type": "ImageObject", url: `${site.url}/brand/icon-512.png` } },
     mainEntityOfPage: `${site.url}${path}`,
   };
 }
